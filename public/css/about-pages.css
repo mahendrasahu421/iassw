@@ -1,0 +1,2696 @@
+/* ==========================================================================
+   IASSW AIETS – About Us Subpages Styles (Figma Match)
+   File: public/css/about-pages.css
+   ========================================================================== */
+
+/* ---------- Breadcrumbs Navigation Strip ---------- */
+.about-breadcrumbs-strip {
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 14px 0;
+    margin-bottom: 0;
+}
+.about-breadcrumbs-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 13.5px;
+}
+.about-breadcrumbs-list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    color: #64748b;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.about-breadcrumbs-list a {
+    color: var(--blue, #058cd9);
+    text-decoration: none;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: color 0.2s;
+}
+.about-breadcrumbs-list a:hover {
+    color: var(--navy, #0c4c81);
+    text-decoration: underline;
+}
+.about-breadcrumbs-separator {
+    color: #cbd5e1;
+}
+.about-breadcrumbs-current {
+    color: var(--navy, #0c4c81);
+    font-weight: 700;
+}
+.about-breadcrumbs-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+.about-breadcrumbs-strip + .wrap .pstats,
+.about-breadcrumbs-strip + section .pstats {
+    margin-top: 28px !important;
+}
+
+/* ---------- Intro & Overview Banner Section ---------- */
+.about-intro-section {
+    padding: 60px 0;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+}
+.about-intro-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 48px;
+    align-items: center;
+}
+@media (max-width: 991px) {
+    .about-intro-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+}
+.about-intro-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f1f5f9;
+    color: var(--navy, #0c4c81);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 6px 14px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+}
+.about-intro-title {
+    font-size: 36px;
+    line-height: 1.25;
+    color: var(--deep, #061a47);
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+.about-intro-lead {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #475569;
+    margin-bottom: 24px;
+}
+.about-intro-quote {
+    background: #ffffff;
+    border-left: 4px solid var(--orange, #f4a724);
+    padding: 20px 24px;
+    border-radius: 0 12px 12px 0;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+    font-style: italic;
+    color: #334155;
+    margin-bottom: 24px;
+}
+.about-intro-quote-author {
+    font-style: normal;
+    font-weight: 700;
+    font-size: 13.5px;
+    color: var(--navy, #0c4c81);
+    margin-top: 8px;
+    display: block;
+}
+.about-stats-pills {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+.about-stat-box {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 18px 20px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+.about-stat-number {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--navy, #0c4c81);
+    line-height: 1;
+    margin-bottom: 6px;
+}
+.about-stat-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ---------- Chronological Timeline Component ---------- */
+.timeline-section {
+    padding: 70px 0;
+    background: #ffffff;
+}
+.timeline-wrap {
+    position: relative;
+    max-width: 1000px;
+    margin: 40px auto 0;
+    padding-left: 40px;
+}
+.timeline-wrap::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 14px;
+    width: 3px;
+    background: linear-gradient(180deg, var(--blue, #058cd9) 0%, #cbd5e1 100%);
+    border-radius: 2px;
+}
+.timeline-item {
+    position: relative;
+    margin-bottom: 40px;
+}
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+.timeline-marker {
+    position: absolute;
+    left: -34px;
+    top: 4px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 4px solid var(--blue, #058cd9);
+    box-shadow: 0 0 0 4px rgba(5, 140, 217, 0.2);
+    z-index: 2;
+}
+.timeline-item.active .timeline-marker {
+    border-color: var(--orange, #f4a724);
+    box-shadow: 0 0 0 4px rgba(244, 167, 36, 0.25);
+}
+.timeline-content {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 24px 28px;
+    transition: all 0.25s ease;
+}
+.timeline-content:hover {
+    background: #ffffff;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+    border-color: var(--sky, #40b5ed);
+    transform: translateY(-2px);
+}
+.timeline-era-badge {
+    display: inline-block;
+    background: var(--navy, #0c4c81);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+}
+.timeline-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--deep, #061a47);
+    margin-bottom: 8px;
+}
+.timeline-desc {
+    font-size: 15px;
+    line-height: 1.65;
+    color: #475569;
+    margin-bottom: 12px;
+}
+.timeline-meta-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--blue, #058cd9);
+}
+
+/* ---------- Presidents Showcase Grid ---------- */
+.current-president-spotlight-sec {
+    padding: 72px 0;
+    background: #ffffff;
+}
+.presidents-section {
+    padding: 70px 0;
+    background: #f8fafc;
+    border-top: 1px solid #eef2f6;
+}
+.president-hero-card {
+    background: transparent;
+    border-radius: 0;
+    color: #0f172a;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 395px 1fr;
+    gap: 48px;
+    align-items: center;
+    box-shadow: none;
+    max-width: 1120px;
+    margin: 0 auto;
+}
+.president-hero-avatar-box {
+    width: 395px;
+    height: 375px;
+    max-width: 100%;
+    border-radius: 14px;
+    border: 1.5px solid #d4a038;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: #eef4fa;
+    padding: 0;
+}
+.president-hero-avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    object-fit: cover;
+    object-position: center top;
+    border: none;
+    box-shadow: none;
+    margin: 0;
+    display: block;
+}
+.president-hero-info-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+}
+.president-hero-term-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #d99b26;
+    font-weight: 700;
+    font-size: 11.5px;
+    padding: 5px 16px;
+    border-radius: 999px;
+    margin: 0 0 12px 0;
+    line-height: 1.2;
+}
+.president-hero-name {
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin: 0 0 8px 0;
+    color: #0f2537;
+    letter-spacing: -0.3px;
+}
+.president-hero-sub {
+    margin-bottom: 16px;
+}
+.president-hero-sub-line {
+    font-size: 16px;
+    color: #0f172a;
+    font-weight: 700;
+    line-height: 1.45;
+}
+.president-hero-bio {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.62;
+    color: #64748b;
+    margin: 0 0 22px 0;
+    max-width: 650px;
+}
+.president-hero-details-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 14px;
+    width: 100%;
+    max-width: 635px;
+    border-top: none;
+    padding-top: 0;
+}
+.president-info-box {
+    background: #e6f2ff;
+    border-radius: 6px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.president-info-box--full {
+    grid-column: 1 / -1;
+    align-items: flex-start;
+}
+.president-info-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 5px;
+    background: #0284c7;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.president-info-box--full .president-info-icon {
+    margin-top: 2px;
+}
+.president-info-content {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+.president-info-label {
+    display: block;
+    font-weight: 700;
+    color: #1e293b;
+    font-size: 11.5px;
+    line-height: 1.35;
+    margin-bottom: 1px;
+    text-transform: none;
+}
+.president-info-val {
+    display: block;
+    font-weight: 400;
+    color: #7b93ac;
+    font-size: 11.5px;
+    line-height: 1.4;
+    text-transform: none;
+}
+@media (max-width: 960px) {
+    .president-hero-card {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+    .president-hero-avatar-box {
+        width: 100%;
+        max-width: 395px;
+        height: auto;
+        aspect-ratio: 395 / 375;
+        margin: 0 auto;
+    }
+}
+@media (max-width: 600px) {
+    .president-hero-name {
+        font-size: 28px;
+    }
+    .president-hero-details-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Past Presidents Cards Grid */
+.presidents-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 28px;
+}
+.president-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.president-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+    border-color: #cbd5e1;
+}
+.president-card-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    background: #f8fafc;
+    border-bottom: 1px solid #edf2f7;
+}
+.president-card-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #e2e8f0;
+    flex-shrink: 0;
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+.president-card-meta {
+    flex-grow: 1;
+}
+.president-card-name {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--deep, #061a47);
+    line-height: 1.25;
+    margin-bottom: 4px;
+}
+.president-card-term {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--blue, #058cd9);
+    display: block;
+}
+.president-card-country {
+    font-size: 12px;
+    color: #64748b;
+    display: block;
+}
+.president-card-body {
+    padding: 20px;
+    flex-grow: 1;
+}
+.president-card-desc {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #475569;
+}
+
+/* ---------- Governance Structure Flow Diagram (Figma 3-Card Match) ---------- */
+.gov-structure-sec {
+    padding: 80px 0 88px 0;
+    background: #ffffff;
+    border-top: 1px solid #f1f5f9;
+    border-bottom: 1px solid #f1f5f9;
+}
+.gov-structure-header {
+    text-align: center;
+    max-width: 780px;
+    margin: 0 auto 48px auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.gov-structure-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    color: #0c4c81;
+    border: 1px solid #cbd5e1;
+    padding: 5px 18px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    line-height: 1.2;
+}
+.gov-structure-title {
+    font-size: 38px;
+    font-weight: 800;
+    color: #0d233a;
+    line-height: 1.2;
+    letter-spacing: -0.4px;
+    margin: 0 0 12px 0;
+}
+.gov-structure-subtitle {
+    font-size: 16px;
+    font-weight: 400;
+    color: #7b8ea3;
+    line-height: 1.6;
+    max-width: 720px;
+    margin: 0 auto;
+}
+.gov-structure-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    max-width: 1120px;
+    margin: 0 auto;
+}
+.gov-structure-card {
+    background: #ffffff;
+    border: 1px solid #eef2f6;
+    border-radius: 16px;
+    padding: 34px 30px 38px 30px;
+    box-shadow: 0 2px 12px rgba(15, 37, 55, 0.02);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.gov-structure-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 26px rgba(15, 37, 55, 0.06);
+    border-color: #dbe4ee;
+}
+.gov-structure-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    flex-shrink: 0;
+}
+.gov-structure-icon.icon-blue {
+    background: #eaf4ff;
+    color: #0284c7;
+}
+.gov-structure-icon.icon-mint {
+    background: #e8faf6;
+    color: #0284c7;
+}
+.gov-structure-card-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: #0f2537;
+    margin: 0 0 10px 0;
+    line-height: 1.3;
+}
+.gov-structure-card-meta {
+    font-size: 12px;
+    font-weight: 700;
+    color: #334155;
+    margin: 0 0 14px 0;
+    line-height: 1.4;
+}
+.gov-structure-card-desc {
+    font-size: 13.5px;
+    font-weight: 400;
+    color: #64748b;
+    line-height: 1.65;
+    margin: 0;
+}
+.gov-structure-card-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+}
+.gov-structure-card-list li {
+    font-size: 13.5px;
+    font-weight: 400;
+    color: #64748b;
+    line-height: 1.65;
+    margin-bottom: 6px;
+    padding-left: 16px;
+    position: relative;
+}
+.gov-structure-card-list li:last-child {
+    margin-bottom: 0;
+}
+.gov-structure-card-list li::before {
+    content: '•';
+    position: absolute;
+    left: 2px;
+    top: 0;
+    color: #64748b;
+    font-weight: 700;
+}
+@media (max-width: 960px) {
+    .gov-structure-grid {
+        grid-template-columns: 1fr;
+        max-width: 560px;
+    }
+    .gov-structure-title {
+        font-size: 30px;
+    }
+}
+
+/* Governance Roles Matrix */
+.gov-roles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin: 40px 0;
+}
+.gov-role-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+.gov-role-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--navy, #0c4c81);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.gov-role-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.gov-role-list li {
+    font-size: 14px;
+    color: #475569;
+    padding: 6px 0;
+    border-bottom: 1px dashed #f1f5f9;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+.gov-role-list li::before {
+    content: "✓";
+    color: var(--blue, #058cd9);
+    font-weight: 800;
+}
+
+/* Official Governance Documents & Reports (Figma Match) */
+.gov-docs-sec {
+    padding: 76px 0 84px 0;
+    background: #f5f9fd;
+    border-top: 1px solid #e8f0f8;
+    border-bottom: 1px solid #e8f0f8;
+}
+.gov-docs-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+}
+.gov-docs-header {
+    text-align: left;
+    margin-bottom: 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+.gov-docs-subtitle {
+    font-size: 16px;
+    font-weight: 400;
+    color: #7b8ea3;
+    line-height: 1.6;
+    margin: 0;
+}
+.gov-docs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+.gov-doc-card {
+    background: #ffffff;
+    border: 1px solid #eef2f6;
+    border-radius: 12px;
+    padding: 22px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    text-decoration: none;
+    box-shadow: 0 2px 10px rgba(15, 37, 55, 0.02);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.gov-doc-card:hover {
+    transform: translateY(-2px);
+    border-color: #cbd5e1;
+    box-shadow: 0 8px 20px rgba(15, 37, 55, 0.06);
+}
+.gov-doc-card-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+.gov-doc-file-icon {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.gov-doc-card-text {
+    min-width: 0;
+}
+.gov-doc-card-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #0f2537;
+    line-height: 1.35;
+    margin: 0 0 3px 0;
+}
+.gov-doc-card-sub {
+    font-size: 12px;
+    font-weight: 400;
+    color: #7b8ea3;
+    line-height: 1.35;
+    margin: 0;
+}
+.gov-doc-card-arrow {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+}
+.gov-doc-card:hover .gov-doc-card-arrow {
+    transform: translateX(3px);
+}
+@media (max-width: 960px) {
+    .gov-docs-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Documents & Statutory Records */
+.documents-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+.document-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    transition: all 0.2s ease;
+}
+.document-card:hover {
+    border-color: var(--blue, #058cd9);
+    box-shadow: 0 4px 14px rgba(5,140,217,0.1);
+}
+.document-card-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.document-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+    background: #fee2e2;
+    color: #dc2626;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 12px;
+    flex-shrink: 0;
+}
+.document-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--deep, #061a47);
+    margin-bottom: 2px;
+}
+.document-meta {
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* ---------- Secretariat & Operations Section ---------- */
+.secretariat-hq-section {
+    padding: 76px 0;
+    background: #ffffff;
+}
+.secretariat-hq-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 455px;
+    gap: 52px;
+    align-items: center;
+}
+.secretariat-hq-content {
+    padding: 0;
+}
+.secretariat-hq-pill {
+    display: inline-block;
+    padding: 5px 18px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #d99b26;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 14px;
+}
+.secretariat-hq-title {
+    font-size: 38px;
+    font-weight: 800;
+    color: #0f2537;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    margin: 0 0 16px 0;
+}
+.secretariat-hq-text {
+    font-size: 16px;
+    line-height: 1.62;
+    color: #64748b;
+    margin: 0 0 22px 0;
+    font-weight: 400;
+}
+.secretariat-hq-text--last {
+    margin-bottom: 0;
+}
+.secretariat-hq-link {
+    color: #0284c7;
+    font-weight: 700;
+}
+.secretariat-hq-visual-card {
+    width: 100%;
+    border-radius: 12px 12px 4px 4px;
+    overflow: hidden;
+    border: 1.5px solid #d4a038;
+    border-bottom: none;
+    box-shadow: 0 6px 18px rgba(15, 37, 55, 0.16);
+    display: flex;
+    flex-direction: column;
+    background: #084c81;
+}
+.secretariat-hq-photo {
+    width: 100%;
+    height: 228px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+.secretariat-hq-caption {
+    background: #084c81;
+    padding: 14px 20px;
+    text-align: center;
+}
+.secretariat-hq-caption-title {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 3px 0;
+    line-height: 1.3;
+}
+.secretariat-hq-caption-sub {
+    font-size: 13px;
+    font-weight: 400;
+    color: #93c5fd;
+    margin: 0;
+    line-height: 1.35;
+}
+@media (max-width: 960px) {
+    .secretariat-hq-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+    .secretariat-hq-title {
+        font-size: 30px;
+    }
+    .secretariat-hq-visual-card {
+        max-width: 500px;
+    }
+}
+
+/* ---------- Secretariat Core Responsibilities Section ---------- */
+.secretariat-resp-section {
+    padding: 72px 0 84px 0;
+    background: #f4f7fb;
+}
+.secretariat-resp-header {
+    text-align: left;
+    margin-bottom: 42px;
+}
+.secretariat-resp-title {
+    font-size: 36px;
+    font-weight: 800;
+    color: #0f2537;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    margin: 0 0 10px 0;
+}
+.secretariat-resp-subtitle {
+    font-size: 16px;
+    color: #64748b;
+    line-height: 1.5;
+    margin: 0;
+    font-weight: 400;
+}
+.secretariat-resp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    align-items: stretch;
+}
+.secretariat-resp-card {
+    background: #ffffff;
+    border: 1px solid #f1f5f9;
+    border-radius: 14px;
+    padding: 34px 28px 36px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    box-shadow: 0 2px 10px rgba(15, 37, 55, 0.025);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.secretariat-resp-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(15, 37, 55, 0.055);
+}
+.secretariat-resp-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+}
+.secretariat-resp-icon--blue {
+    background: #eef5fc;
+}
+.secretariat-resp-icon--mint {
+    background: #ecfbf6;
+}
+.secretariat-resp-card-title {
+    font-size: 19px;
+    font-weight: 700;
+    color: #0f2537;
+    line-height: 1.3;
+    margin: 0 0 12px 0;
+}
+.secretariat-resp-card-desc {
+    font-size: 13.5px;
+    line-height: 1.62;
+    color: #64748b;
+    margin: 0;
+    font-weight: 400;
+}
+@media (max-width: 960px) {
+    .secretariat-resp-grid {
+        grid-template-columns: 1fr;
+    }
+    .secretariat-resp-title {
+        font-size: 28px;
+    }
+}
+
+/* ---------- Verified Secretariat Leadership & Staff Section ---------- */
+.secretariat-staff-section {
+    padding: 76px 0 84px 0;
+    background: #ffffff;
+}
+.secretariat-staff-header {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 44px auto;
+}
+.secretariat-staff-title {
+    font-size: 38px;
+    font-weight: 800;
+    color: #0f2537;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    margin: 0 0 10px 0;
+}
+.secretariat-staff-subtitle {
+    font-size: 16px;
+    color: #64748b;
+    line-height: 1.5;
+    margin: 0;
+    font-weight: 400;
+}
+.secretariat-staff-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    align-items: stretch;
+}
+.secretariat-staff-card {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(15, 37, 55, 0.14);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.secretariat-staff-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(15, 37, 55, 0.18);
+}
+.secretariat-staff-photo-wrap {
+    width: 100%;
+    height: 295px;
+    overflow: hidden;
+    background: #1e293b;
+}
+.secretariat-staff-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+}
+.secretariat-staff-body {
+    padding: 24px 22px 26px 22px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+}
+.secretariat-staff-name {
+    font-size: 18.5px;
+    font-weight: 700;
+    color: #0f2537;
+    line-height: 1.3;
+    margin: 0 0 5px 0;
+}
+.secretariat-staff-role {
+    font-size: 13px;
+    font-weight: 700;
+    color: #d99b26;
+    line-height: 1.35;
+    margin: 0 0 12px 0;
+}
+.secretariat-staff-desc {
+    font-size: 13.5px;
+    font-weight: 400;
+    color: #64748b;
+    line-height: 1.55;
+    margin: 0;
+}
+.secretariat-staff-footer {
+    border-top: 1px solid #e2e8f0;
+    padding: 14px 22px;
+    background: #ffffff;
+    font-size: 11.5px;
+    line-height: 1.4;
+    color: #64748b;
+    text-align: left;
+}
+.secretariat-staff-footer-label {
+    color: #0f2537;
+    font-weight: 700;
+}
+@media (max-width: 960px) {
+    .secretariat-staff-grid {
+        grid-template-columns: 1fr;
+    }
+    .secretariat-staff-title {
+        font-size: 30px;
+    }
+}
+/* ---------- Secretariat Official Contact & CTA Banner ---------- */
+.secretariat-contact-banner {
+    background: #0c4c81 url('../images/world-map-banner.svg') center center / cover no-repeat;
+    padding: 78px 0 86px 0;
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+}
+.secretariat-contact-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 54px;
+    align-items: start;
+}
+.secretariat-contact-left {
+    padding-top: 8px;
+}
+.secretariat-contact-pill {
+    display: inline-block;
+    padding: 5px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    background: transparent;
+    color: #38bdf8;
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 18px;
+}
+.secretariat-contact-title {
+    font-size: 38px;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    margin: 0 0 16px 0;
+}
+.secretariat-contact-desc {
+    font-size: 14.5px;
+    line-height: 1.62;
+    color: #cbd5e1;
+    margin: 0 0 28px 0;
+    font-weight: 400;
+}
+.secretariat-contact-items {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+.secretariat-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.secretariat-contact-icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    background: #cbd5e1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.secretariat-contact-item-text {
+    display: flex;
+    flex-direction: column;
+}
+.secretariat-contact-item-label {
+    font-size: 13px;
+    color: #cbd5e1;
+    font-weight: 400;
+    line-height: 1.3;
+    margin-bottom: 2px;
+}
+.secretariat-contact-item-link {
+    font-size: 16px;
+    font-weight: 700;
+    color: #e5a01d;
+    text-decoration: none;
+    line-height: 1.3;
+    transition: opacity 0.2s ease;
+}
+.secretariat-contact-item-link:hover {
+    opacity: 0.88;
+}
+
+/* Right Column Gold-Bordered CTA Box */
+.secretariat-cta-box {
+    border: 1.5px solid #d99b26;
+    border-radius: 12px;
+    padding: 30px 28px;
+    background: rgba(8, 52, 92, 0.22);
+}
+.secretariat-cta-title {
+    font-size: 32px;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin: 0 0 10px 0;
+}
+.secretariat-cta-desc {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #cbd5e1;
+    margin: 0 0 22px 0;
+    font-weight: 400;
+}
+.secretariat-cta-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.secretariat-cta-input,
+.secretariat-cta-textarea {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 12.5px;
+    font-family: inherit;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+.secretariat-cta-input {
+    height: 46px;
+    padding: 0 16px;
+}
+.secretariat-cta-textarea {
+    height: 98px;
+    padding: 14px 16px;
+    resize: vertical;
+}
+.secretariat-cta-input::placeholder,
+.secretariat-cta-textarea::placeholder {
+    color: #cbd5e1;
+}
+.secretariat-cta-input:focus,
+.secretariat-cta-textarea:focus {
+    outline: none;
+    border-color: #e5a01d;
+    background: rgba(255, 255, 255, 0.22);
+}
+.secretariat-cta-submit {
+    width: 100%;
+    height: 46px;
+    background: #dda01a;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    margin-top: 2px;
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+.secretariat-cta-submit:hover {
+    background: #c88f13;
+}
+@media (max-width: 960px) {
+    .secretariat-contact-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+    .secretariat-contact-title {
+        font-size: 30px;
+    }
+    .secretariat-cta-title {
+        font-size: 26px;
+    }
+}
+
+/* ---------- Centered Section Headers (Figma Match) ---------- */
+.sh.ctr,
+.sh.sh--center {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    width: 100% !important;
+    margin: 0 auto 36px auto !important;
+}
+
+.sh.ctr > div,
+.sh.sh--center > div {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    max-width: 820px !important;
+    margin: 0 auto !important;
+    width: 100% !important;
+}
+
+.sh.ctr .pill,
+.sh.sh--center .pill {
+    display: inline-flex !important;
+    margin-bottom: 12px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+.sh.ctr h2,
+.sh.sh--center h2 {
+    text-align: center !important;
+    width: 100% !important;
+    margin-top: 6px !important;
+    margin-bottom: 10px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+.sh.ctr p,
+.sh.sh--center p {
+    text-align: center !important;
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    font-size: 16px !important;
+    color: #64748b !important;
+    line-height: 1.6 !important;
+}
+
+/* ==========================================================================
+   Verified Historical Milestones Component (Figma / Screenshot Match)
+   ========================================================================== */
+.milestones-section {
+    padding: 85px 0 95px 0;
+    background: #f0f7ff;
+    border-top: 1px solid #e0edf7;
+    border-bottom: 1px solid #e0edf7;
+}
+
+.milestones-header {
+    text-align: center;
+    max-width: 820px;
+    margin: 0 auto 56px auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.milestones-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    color: #0369a1;
+    border: 1px solid #bae6fd;
+    padding: 6px 18px;
+    border-radius: 9999px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 4px rgba(5, 140, 217, 0.08);
+}
+
+.milestones-title {
+    font-size: 38px;
+    font-weight: 800;
+    color: #061a47;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+    line-height: 1.25;
+}
+
+.milestones-subtitle {
+    font-size: 16.5px;
+    color: #64748b;
+    line-height: 1.6;
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+/* Timeline Container */
+.milestones-timeline {
+    position: relative;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Continuous Vertical Gray Line */
+.milestones-timeline::before {
+    content: '';
+    position: absolute;
+    top: 15px;
+    bottom: 25px;
+    left: 140px;
+    width: 2px;
+    background: #cbd5e1;
+    z-index: 1;
+}
+
+@media (max-width: 768px) {
+    .milestones-timeline::before {
+        left: 20px;
+    }
+}
+
+.milestone-row {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 32px;
+    z-index: 2;
+}
+
+.milestone-row:last-child {
+    margin-bottom: 0;
+}
+
+/* Left Year Range Column */
+.milestone-year {
+    width: 120px;
+    text-align: right;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--blue, #058cd9);
+    padding-top: 30px;
+    flex-shrink: 0;
+    letter-spacing: 0.2px;
+}
+
+@media (max-width: 768px) {
+    .milestone-year {
+        display: none;
+    }
+}
+
+/* Circular Blue Dot Marker */
+.milestone-marker {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--blue, #058cd9);
+    box-shadow: 0 0 0 5px #f0f7ff;
+    margin-left: 15px;
+    margin-right: 32px;
+    margin-top: 34px;
+    flex-shrink: 0;
+    z-index: 3;
+}
+
+@media (max-width: 768px) {
+    .milestone-marker {
+        margin-left: 15px;
+        margin-right: 20px;
+    }
+}
+
+/* Right Clean White Card */
+.milestone-card {
+    flex-grow: 1;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 32px 38px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(12, 76, 129, 0.04);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.milestone-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(12, 76, 129, 0.08);
+    border-color: #cbd5e1;
+}
+
+/* Soft Corner Accent in Top-Right matching Figma / Screenshot */
+.milestone-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 260px;
+    height: 200px;
+    background: radial-gradient(circle at 100% 0%, rgba(5, 140, 217, 0.12) 0%, rgba(5, 140, 217, 0.04) 50%, rgba(5, 140, 217, 0) 75%);
+    pointer-events: none;
+    border-top-right-radius: 16px;
+}
+
+.milestone-card-year-mobile {
+    display: none;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--blue, #058cd9);
+    margin-bottom: 8px;
+}
+
+@media (max-width: 768px) {
+    .milestone-card-year-mobile {
+        display: block;
+    }
+}
+
+.milestone-card-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: #061a47;
+    margin-bottom: 12px;
+    line-height: 1.35;
+}
+
+.milestone-card-desc {
+    font-size: 14.5px;
+    line-height: 1.68;
+    color: #475569;
+    margin-bottom: 22px;
+    max-width: 900px;
+}
+
+/* Bottom Milestone Tag */
+.milestone-tag {
+    display: inline-flex;
+    align-items: center;
+    background: #e0f2fe;
+    color: #0284c7;
+    border: 1px solid #bae6fd;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+/* ==========================================================================
+   Archival Gallery Section (Figma Frame 1221:5390)
+   ========================================================================== */
+.archival-gallery-sec {
+    padding: 80px 0;
+    background: #ffffff;
+}
+
+.archival-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 40px;
+}
+
+@media (max-width: 991px) {
+    .archival-gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+}
+
+.archival-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.archival-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+    border-color: #cbd5e1;
+}
+
+.archival-card-media {
+    height: 220px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+    background-color: #f1f5f9;
+}
+
+.archival-card-badge {
+    position: absolute;
+    bottom: 14px;
+    left: 14px;
+    background: rgba(12, 76, 129, 0.9);
+    backdrop-filter: blur(4px);
+    color: #ffffff;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 6px;
+    letter-spacing: 0.3px;
+}
+
+.archival-card-body {
+    padding: 24px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.archival-card-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #061a47;
+    margin-bottom: 8px;
+    line-height: 1.35;
+}
+
+.archival-card-desc {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #64748b;
+    margin-bottom: 16px;
+    flex-grow: 1;
+}
+
+.archival-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--blue, #058cd9);
+    transition: color 0.2s;
+    text-decoration: none;
+}
+
+.archival-card-link:hover {
+    color: var(--navy, #0c4c81);
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   Presidents & Governance Section (Figma Frame 1221:5558)
+   ========================================================================== */
+.history-presidents-sec {
+    padding: 80px 0;
+    background: #f8fafc;
+    border-top: 1px solid #eef2f6;
+}
+
+.history-presidents-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 40px;
+}
+
+@media (max-width: 1200px) {
+    .history-presidents-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .history-presidents-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.history-pres-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.history-pres-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+    border-color: #cbd5e1;
+}
+
+.history-pres-card-media {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 6 / 5;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center top;
+    position: relative;
+    background-color: #eef4fa;
+}
+
+.history-pres-card-tag {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: var(--orange, #f4a724);
+    color: #061a47;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+.history-pres-card-body {
+    padding: 22px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.history-pres-card-name {
+    font-size: 18px;
+    font-weight: 800;
+    color: #061a47;
+    margin-bottom: 4px;
+    line-height: 1.3;
+}
+
+.history-pres-card-role {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--blue, #058cd9);
+    margin-bottom: 4px;
+}
+
+.history-pres-card-country {
+    font-size: 12.5px;
+    color: #64748b;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+.history-pres-card-actions {
+    display: flex;
+    gap: 10px;
+    padding-top: 14px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.btn-pres-outline {
+    flex: 1;
+    text-align: center;
+    padding: 8px 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    background: #ffffff;
+    transition: all 0.2s;
+    text-decoration: none;
+}
+
+.btn-pres-outline:hover {
+    border-color: var(--blue, #058cd9);
+    color: var(--blue, #058cd9);
+    background: #f0f9ff;
+}
+
+.btn-pres-solid {
+    flex: 1;
+    text-align: center;
+    padding: 8px 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    border-radius: 8px;
+    background: var(--blue, #058cd9);
+    color: #ffffff;
+    border: 1px solid var(--blue, #058cd9);
+    transition: all 0.2s;
+    text-decoration: none;
+}
+
+.btn-pres-solid:hover {
+    background: var(--navy, #0c4c81);
+    border-color: var(--navy, #0c4c81);
+}
+
+/* ==========================================================================
+   President Bio Modal Styles
+   ========================================================================== */
+.pres-bio-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(6, 26, 71, 0.65);
+    backdrop-filter: blur(4px);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+.pres-bio-modal.active {
+    display: flex;
+}
+.pres-bio-modal-card {
+    background: #ffffff;
+    border-radius: 18px;
+    max-width: 580px;
+    width: 100%;
+    padding: 36px;
+    position: relative;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    animation: modalSlideUp 0.25s ease-out;
+}
+@keyframes modalSlideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+.pres-bio-modal-close {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    background: #f1f5f9;
+    border: none;
+    font-size: 20px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #475569;
+    transition: all 0.2s;
+}
+.pres-bio-modal-close:hover {
+    background: #e2e8f0;
+    color: #061a47;
+}
+.pres-bio-modal-head {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #f1f5f9;
+}
+.pres-bio-modal-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: top center;
+    background: #eef4fa;
+    border: 3px solid #e0f2fe;
+}
+.pres-bio-modal-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: #061a47;
+    margin-bottom: 4px;
+}
+.pres-bio-modal-sub {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--blue, #058cd9);
+}
+.pres-bio-modal-body {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #475569;
+    margin-bottom: 24px;
+}
+.pres-bio-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+/* ==========================================================================
+   Committees & Taskforces Filterable Directory (Figma Match)
+   ========================================================================== */
+.committee-explore-section {
+    padding: 55px 0 85px 0;
+    background: #f8fafc;
+}
+
+.committee-filter-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 38px;
+}
+
+.committee-filter-bar {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 6px;
+    gap: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.committee-filter-btn {
+    background: #ffffff;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 8px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    font-family: inherit;
+    line-height: 1.25;
+    outline: none;
+}
+
+.committee-filter-btn:hover {
+    border-color: #0284c7;
+    color: #0284c7;
+    background: #f0f9ff;
+}
+
+.committee-filter-btn.active {
+    background: #0284c7;
+    color: #ffffff;
+    border-color: #0284c7;
+    font-weight: 700;
+    box-shadow: 0 1px 2px rgba(2, 132, 199, 0.2);
+}
+
+.committee-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.committee-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.committee-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+    border-color: #cbd5e1;
+}
+
+.committee-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 24px 0 24px;
+}
+
+.committee-theme-badge {
+    background: #0284c7;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 4px;
+    display: inline-block;
+    letter-spacing: -0.01em;
+}
+
+.committee-icon-box {
+    width: 36px;
+    height: 36px;
+    background: #f0f7ff;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #0284c7;
+    flex-shrink: 0;
+}
+
+.committee-card-body {
+    padding: 16px 24px 20px 24px;
+    flex-grow: 1;
+}
+
+.committee-card-title {
+    font-size: 18.5px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.35;
+    margin: 0 0 10px 0;
+}
+
+.committee-card-desc {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: #64748b;
+    margin: 0;
+}
+
+.committee-card-footer {
+    padding: 14px 24px;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+}
+
+.committee-card-type {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #64748b;
+}
+
+.committee-card-link {
+    font-size: 13px;
+    font-weight: 700;
+    color: #d99b26;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.committee-card-link:hover {
+    color: #b45309;
+    transform: translateX(2px);
+}
+
+@media (max-width: 992px) {
+    .committee-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+}
+
+@media (max-width: 640px) {
+    .committee-cards-grid {
+        grid-template-columns: 1fr;
+    }
+    .committee-filter-bar {
+        width: 100%;
+        justify-content: stretch;
+    }
+    .committee-filter-btn {
+        flex: 1 1 auto;
+        text-align: center;
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+}
+
+/* ==========================================================================
+   Network Banner Dual Button & Pill Enhancements (Figma Match)
+   ========================================================================== */
+.who-network-pill {
+    display: inline-block;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 24px;
+    padding: 5px 20px;
+    color: #38bdf8;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    margin-bottom: 20px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.who-network-title {
+    font-size: 38px;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.25;
+    margin: 0 0 16px;
+    letter-spacing: -0.5px;
+}
+
+.who-network-desc {
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.88);
+    max-width: 680px;
+    margin: 0 auto 34px;
+}
+
+.who-network-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.who-network-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff !important;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 13px 34px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.22s ease;
+}
+
+.who-network-btn--gold,
+.who-network-btn:not(.who-network-btn--blue) {
+    background: #df9b00;
+    box-shadow: 0 4px 14px rgba(223, 155, 0, 0.3);
+}
+
+.who-network-btn--gold:hover,
+.who-network-btn:not(.who-network-btn--blue):hover {
+    background: #c58900;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(223, 155, 0, 0.45);
+    color: #ffffff !important;
+}
+
+.who-network-btn--blue,
+.who-network-banner a.who-network-btn--blue {
+    background: #0284c7 !important;
+    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3) !important;
+}
+
+.who-network-btn--blue:hover,
+.who-network-banner a.who-network-btn--blue:hover {
+    background: #0369a1 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(2, 132, 199, 0.45) !important;
+    color: #ffffff !important;
+}
+
+@media (max-width: 768px) {
+    .who-network-banner {
+        padding: 60px 20px 65px;
+    }
+    .who-network-title {
+        font-size: 28px;
+    }
+    .who-network-desc {
+        font-size: 14.5px;
+        margin-bottom: 24px;
+    }
+    .who-network-actions {
+        flex-direction: column;
+        width: 100%;
+        gap: 12px;
+    }
+    .who-network-btn {
+        width: 100%;
+        max-width: 280px;
+    }
+}
+
+/* ==========================================================================
+   Global Representation - Section 2: A Truly Global Association (Figma Match)
+   ========================================================================== */
+.sec-global-intro {
+    padding: 60px 0 45px 0;
+    background: #ffffff;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.global-assoc-header {
+    text-align: center;
+    max-width: 920px;
+    margin: 0 auto;
+}
+
+.global-assoc-title {
+    font-size: 34px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.25;
+    margin: 0 0 18px 0;
+    letter-spacing: -0.02em;
+}
+
+.global-assoc-desc {
+    font-size: 15.5px;
+    line-height: 1.7;
+    color: #475569;
+    margin: 0 auto;
+    max-width: 860px;
+}
+
+/* ==========================================================================
+   Global Representation - Section 3: IASSW Regions & Associations (Figma Match)
+   ========================================================================== */
+.sec-regions-network {
+    padding: 55px 0 85px 0;
+    background: #f8fafc;
+}
+
+.regions-section-head {
+    margin-bottom: 32px;
+}
+
+.regions-network-pill {
+    display: inline-block;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #d97706;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+    letter-spacing: 0.2px;
+}
+
+.regions-section-title {
+    font-size: 32px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.25;
+    margin: 0;
+    letter-spacing: -0.02em;
+}
+
+.regions-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.region-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.region-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+    border-color: #cbd5e1;
+}
+
+.region-card-body {
+    padding: 24px 24px 20px 24px;
+    flex-grow: 1;
+}
+
+.region-icon-box {
+    width: 36px;
+    height: 36px;
+    background: #f0f7ff;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #0284c7;
+    margin-bottom: 18px;
+}
+
+.region-card-title {
+    font-size: 19px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 12px 0;
+    line-height: 1.35;
+}
+
+.region-card-desc {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: #64748b;
+    margin: 0;
+}
+
+.region-card-footer {
+    padding: 14px 24px;
+    border-top: 1px solid #f1f5f9;
+    background: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.region-card-meta {
+    font-size: 12.5px;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.region-card-link {
+    font-size: 13px;
+    font-weight: 700;
+    color: #d99b26;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: color 0.15s ease, transform 0.15s ease;
+    white-space: nowrap;
+}
+
+.region-card-link:hover {
+    color: #b45309;
+    transform: translateX(2px);
+}
+
+@media (max-width: 992px) {
+    .regions-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+}
+
+@media (max-width: 640px) {
+    .regions-cards-grid {
+        grid-template-columns: 1fr;
+    }
+    .regions-section-title {
+        font-size: 26px;
+    }
+    .global-assoc-title {
+        font-size: 26px;
+    }
+    .global-assoc-desc {
+        font-size: 14.5px;
+    }
+    .region-card-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+}
+
+/* ==========================================================================
+   Global Representation - Section: International Representation at the UN (Figma Match)
+   ========================================================================== */
+.sec-un-representation {
+    padding: 70px 0 95px 0;
+    background: #ffffff;
+    border-top: 1px solid #eef2f6;
+}
+
+.un-rep-header {
+    text-align: center;
+    max-width: 960px;
+    margin: 0 auto 45px auto;
+}
+
+.un-rep-pill {
+    display: inline-block;
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    color: #0284c7;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 18px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+    letter-spacing: 0.2px;
+}
+
+.un-rep-title {
+    font-size: 34px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.25;
+    margin: 0 0 16px 0;
+    letter-spacing: -0.02em;
+}
+
+.un-rep-desc {
+    font-size: 15px;
+    line-height: 1.65;
+    color: #64748b;
+    margin: 0 auto 16px auto;
+    max-width: 890px;
+}
+
+.un-rep-named {
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: #64748b;
+    margin: 0 auto;
+    max-width: 880px;
+}
+
+.un-rep-named strong {
+    color: #0f172a;
+    font-weight: 800;
+}
+
+.un-rep-content {
+    max-width: 76ch;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+.un-rep-content h3 { margin: 2em 0 0.6em; }
+.un-rep-content p, .un-rep-content ul { margin-bottom: 1em; }
+.un-rep-content ul { list-style: disc; padding-left: 1.7em; }
+.un-rep-content a { text-decoration: underline; }
+
+.un-rep-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+    max-width: 1040px;
+    margin: 0 auto;
+}
+
+.un-rep-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.un-rep-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+    border-color: #cbd5e1;
+}
+
+.un-rep-card-media {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    background: #e2e8f0;
+}
+
+.un-rep-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.un-rep-card:hover .un-rep-card-media img {
+    transform: scale(1.03);
+}
+
+.un-rep-card-body {
+    padding: 22px 24px;
+    flex-grow: 1;
+}
+
+.un-rep-card-title {
+    font-size: 18.5px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 10px 0;
+    line-height: 1.35;
+}
+
+.un-rep-card-desc {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: #64748b;
+    margin: 0;
+}
+
+.un-rep-card-footer {
+    padding: 14px 24px;
+    border-top: 1px solid #f1f5f9;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+}
+
+.un-rep-card-link {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1e293b;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.15s ease;
+}
+
+.un-rep-card-link:hover {
+    color: #0284c7;
+}
+
+@media (max-width: 768px) {
+    .un-rep-cards-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .un-rep-title {
+        font-size: 26px;
+    }
+    .un-rep-desc,
+    .un-rep-named {
+        font-size: 14px;
+    }
+}
+
+/* ==========================================================================
+   Statements & Positions - Section 2: IASSW's Own Statements & Positions (Figma Match)
+   ========================================================================== */
+.sec-statements-own {
+    padding: 60px 0 85px 0;
+    background: #f8fafc;
+}
+
+.statements-head {
+    margin-bottom: 34px;
+}
+
+.statements-pill {
+    display: inline-block;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #d97706;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+    letter-spacing: 0.2px;
+}
+
+.statements-title {
+    font-size: 32px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.25;
+    margin: 0;
+    letter-spacing: -0.02em;
+}
+
+.statements-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.statement-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.statement-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+    border-color: #cbd5e1;
+}
+
+.statement-card-body {
+    padding: 24px 24px 20px 24px;
+    flex-grow: 1;
+}
+
+.statement-badge {
+    display: inline-block;
+    background: #0284c7;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+    letter-spacing: -0.01em;
+}
+
+.statement-card-title {
+    font-size: 18.5px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 12px 0;
+    line-height: 1.35;
+}
+
+.statement-card-desc {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: #64748b;
+    margin: 0;
+}
+
+.statement-card-footer {
+    padding: 14px 24px;
+    border-top: 1px solid #f1f5f9;
+    background: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.statement-card-meta {
+    font-size: 12.5px;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.statement-card-link {
+    font-size: 13px;
+    font-weight: 700;
+    color: #d99b26;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: color 0.15s ease, transform 0.15s ease;
+    white-space: nowrap;
+}
+
+.statement-card-link:hover {
+    color: #b45309;
+    transform: translateX(2px);
+}
+
+@media (max-width: 992px) {
+    .statements-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+}
+
+@media (max-width: 640px) {
+    .statements-cards-grid {
+        grid-template-columns: 1fr;
+    }
+    .statements-title {
+        font-size: 26px;
+    }
+    .statement-card-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+}
+
+/* ==========================================================================
+   Statements & Positions - Section 3: Foundational Global Documents (Figma Match)
+   ========================================================================== */
+.sec-foundational-docs {
+    padding: 65px 0 90px 0;
+    background: #ffffff;
+    border-top: 1px solid #eef2f6;
+}
+
+.foundational-head {
+    margin-bottom: 34px;
+}
+
+.foundational-pill {
+    display: inline-block;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #d97706;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+    letter-spacing: 0.2px;
+}
+
+.foundational-title {
+    font-size: 32px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.25;
+    margin: 0;
+    letter-spacing: -0.02em;
+}
+
+.statement-card-footer--start {
+    justify-content: flex-start !important;
+}

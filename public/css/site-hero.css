@@ -1,0 +1,156 @@
+/* Public page heroes, including each active slide on the homepage. */
+main section.site-hero {
+    --hero-height: 560px;
+    --hero-gutter: clamp(24px, 7vw, 88px);
+    --hero-overlay: linear-gradient(90deg, rgba(6, 26, 71, .90), rgba(12, 48, 88, .74) 55%, rgba(6, 26, 71, .25));
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    height: var(--hero-height);
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    color: #fff;
+    font-family: Inter, Arial, sans-serif;
+    text-align: left;
+}
+
+main .site-hero:is(.phero, .hero) {
+    background: var(--img, none) center / cover no-repeat, #0c4c81;
+}
+
+main .site-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: auto;
+    height: auto;
+    border-radius: 0;
+    transform: none;
+    pointer-events: none;
+    opacity: 1;
+    z-index: 1;
+    background: var(--hero-overlay);
+}
+
+main .site-hero .site-hero__copy {
+    width: 100%;
+    max-width: 860px;
+    margin-inline: 0;
+    padding: 0;
+    text-align: left;
+}
+
+/* The slider paints the same overlay inside each image/video frame. */
+main .site-hero.hhero::after { content: none; }
+main .site-hero .hhero-overlay {
+    background: var(--hero-overlay);
+}
+main .site-hero .hhero-slides,
+main .site-hero .hhero-slide.is-active { min-height: var(--hero-height); }
+
+main .site-hero .site-hero__frame {
+    box-sizing: border-box;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    max-height: var(--hero-height);
+    overflow-y: auto;
+    padding: 48px var(--hero-gutter);
+    color: #fff;
+    text-align: left;
+}
+
+main .site-hero .site-hero__frame .site-hero__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    margin: 0 0 14px;
+    border: 1px solid rgba(255, 255, 255, .45);
+    border-radius: 999px;
+    background: #193d64;
+    color: #fff;
+    font: 700 .75rem/1.4 Inter, Arial, sans-serif;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+main .site-hero .site-hero__frame h1 {
+    max-width: 860px;
+    margin: 0;
+    color: #fff;
+    font: 700 clamp(2rem, 4vw, 3.5rem)/1.12 Inter, Arial, sans-serif;
+    letter-spacing: -.025em;
+    text-transform: none;
+    text-shadow: none;
+    overflow-wrap: anywhere;
+}
+main .site-hero h1 :is(em, span) {
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    -webkit-text-fill-color: currentColor;
+}
+main .site-hero .site-hero__frame p,
+main .site-hero .site-hero__frame h3 {
+    max-width: 720px;
+    margin: 14px 0 0;
+    font: 400 clamp(1rem, 1.4vw, 1.1875rem)/1.55 Inter, Arial, sans-serif;
+    color: #f1f5f9;
+    text-shadow: none;
+    overflow-wrap: anywhere;
+}
+main .site-hero .site-hero__frame p a { color: inherit; }
+main .site-hero .site-hero__frame .site-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    margin: 24px 0 0;
+}
+main .site-hero .site-hero__frame .site-hero__actions > a {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    height: auto;
+    max-width: 100%;
+    padding: 10px 20px;
+    border: 1px solid #fff;
+    border-radius: 6px;
+    background: #fff;
+    color: #0c365d;
+    font: 700 .875rem/1.35 Inter, Arial, sans-serif;
+    letter-spacing: normal;
+    text-transform: none;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: none;
+}
+main .site-hero .site-hero__frame .site-hero__actions > a:first-child {
+    background: #f5b432;
+    border-color: #f5b432;
+    color: #142a48;
+}
+main .site-hero a:hover { text-decoration: underline; }
+main .site-hero :is(a, button):focus-visible { outline: 3px solid #ffcf66; outline-offset: 3px; }
+
+@media (max-width: 767px) {
+    main section.site-hero {
+        --hero-height: 460px;
+        --hero-gutter: 20px;
+    }
+    main .site-hero .site-hero__frame { padding-block: 36px; }
+    main .site-hero .hhero-inner { padding-block: 58px; }
+    main .site-hero .hhero-arrow { top: auto; bottom: 12px; transform: none; }
+    main .site-hero .hhero-vctrl { bottom: auto; top: 10px; }
+}

@@ -1,269 +1,399 @@
 @extends('layouts.master')
 
-@section('title', 'IASSW AIETS – Advancing Global Social Work Excellence')
-
 @section('content')
-    <!-- ============ HERO ============ -->
-    <section class="hero">
-      <div class="container hero__content">
-        <h1 class="hero__title">Advancing Global<br><span>Social Work Excellence</span></h1>
-        <p class="hero__text">IASSW AIETS is a global community committed to promoting social justice, human rights,
-          ethical practice, education, and the dignity of people worldwide through collaboration and professional
-          development.</p>
-        <div class="hero__actions">
-          <a href="#about" class="btn btn--gold">About IASSW</a>
-          <a href="#resources" class="btn btn--white">Explore Our Work</a>
-        </div>
-      </div>
-    </section>
+    @php
+        $homeSettings = \App\Http\Controllers\Admin\HomePageController::getSettings();
 
-    <!-- ============ ABOUT ============ -->
-    <section class="container about-wrap" id="about">
-      <div class="about reveal">
-        <div class="about__intro">
-          <h2>ABOUT IASSW</h2>
-          <p>IASSW is the global voice of social work education. We promote excellence in social work education,
-            strengthen institutions, and advance research, practice and policy for social justice worldwide.</p>
-          <a href="{{ url('/about') }}" class="btn btn--navy">Learn More About Us &nbsp;→</a>
-        </div>
-        <div class="about__pillars">
-          <div class="pillar">
-            <svg viewBox="0 0 48 48" fill="none" stroke="#f4a724" stroke-width="2.2" stroke-linecap="round"
-              stroke-linejoin="round">
-              <circle cx="24" cy="12" r="5" />
-              <circle cx="10" cy="20" r="4" />
-              <circle cx="38" cy="20" r="4" />
-              <path d="M14 40v-6a10 10 0 0 1 20 0v6M2 36v-3a8 8 0 0 1 8-8M46 36v-3a8 8 0 0 0-8-8" />
-            </svg>
-            <h3>Global Leadership</h3>
-            <p>Shaping the future of social work education</p>
-          </div>
-          <div class="pillar">
-            <svg viewBox="0 0 48 48" fill="none" stroke="#f4a724" stroke-width="2.2" stroke-linecap="round"
-              stroke-linejoin="round">
-              <path d="M17 31c-4-3-6-6-6-11a13 13 0 0 1 26 0c0 5-2 8-6 11v4H17z" />
-              <path d="M18 40h12M20 44h8M24 20v8M20 24h8" />
-            </svg>
-            <h3>Knowledge &amp; Innovation</h3>
-            <p>Advancing research and evidence-based practice</p>
-          </div>
-          <div class="pillar">
-            <svg viewBox="0 0 48 48" fill="none" stroke="#f4a724" stroke-width="2.2" stroke-linecap="round"
-              stroke-linejoin="round">
-              <circle cx="24" cy="24" r="6" />
-              <path d="M6 24h12M30 24h12M24 6v12M24 30v12" opacity=".0" />
-              <circle cx="9" cy="10" r="4" />
-              <circle cx="39" cy="10" r="4" />
-              <circle cx="9" cy="38" r="4" />
-              <circle cx="39" cy="38" r="4" />
-              <path d="M12 13l8 7M36 13l-8 7M12 35l8-7M36 35l-8-7" />
-            </svg>
-            <h3>Collaboration</h3>
-            <p>Building partnerships across borders</p>
-          </div>
-          <div class="pillar">
-            <svg viewBox="0 0 48 48" fill="none" stroke="#f4a724" stroke-width="2.2" stroke-linecap="round"
-              stroke-linejoin="round">
-              <path d="M24 42S6 31 6 18a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 13-18 24-18 24z" />
-              <path d="M16 24h16M24 17v14" opacity=".0" />
-            </svg>
-            <h3>Social Impact</h3>
-            <p>Advancing equity, inclusion and human rights</p>
-          </div>
-        </div>
-        <div class="about__image"><img src="{{ asset('images/about-global.svg') }}" alt="Hands holding a globe" loading="lazy"></div>
-      </div>
-    </section>
+        $heroSlides = collect();
+        try {
+            $heroSlides = \Illuminate\Support\Facades\Cache::remember('iassw_home_slides_v1', 600, function () {
+                return \App\Models\HomeSlide::active()->get();
+            });
+        } catch (\Throwable $e) {
+            $heroSlides = collect();
+        }
 
-    <!-- ============ NEWS ============ -->
-    <section class="container section" id="news">
-      <div class="section__head reveal">
-        <div>
-          <span class="eyebrow">LATEST NEWS &amp; ANNOUNCEMENTS</span>
-          <h2 class="section__title">Stay informed, Make an Impact</h2>
-          <p class="section__lead">Stay informed with the latest IASSW updates, announcements and global social work
-            developments.</p>
-        </div>
-        <a href="#" class="btn btn--outline">View All →</a>
-      </div>
+        if ($heroSlides->isEmpty()) {
+            $heroSlides = collect([
+                new \App\Models\HomeSlide([
+                    'media_type' => 'image',
+                    'image_path' => 'images/hero.svg',
+                    'video_url' => null,
+                    'badge_text' => null,
+                    'title' => 'Advancing Global',
+                    'title_highlight' => 'Social Work Excellence',
+                    'subtitle' =>
+                        'Promoting excellence in social work education, research and scholarship in pursuit of a more just and equitable world.',
+                    'primary_btn_text' => 'About IASSW',
+                    'primary_btn_url' => '/about',
+                    'secondary_btn_text' => 'Become a Member',
+                    'secondary_btn_url' => '/members',
+                    'is_active' => true,
+                ]),
+            ]);
+        }
 
-      <div class="grid grid--3">
-        <article class="card reveal">
-          <div class="card__media"><img src="{{ asset('images/news-1.svg') }}" alt="" loading="lazy"><span
-              class="tag tag--gold">EVENT</span></div>
-          <h3 class="card__title">Global Conference 2026 Announced</h3>
-          <p class="card__text">Read the latest update from IASSW AIETS and explore news, resources and opportunities
-            for educators and practitioners worldwide.</p>
-          <div class="card__meta"><span>Aug 08, 2026</span><a href="#">Read More →</a></div>
-        </article>
-        <article class="card reveal">
-          <div class="card__media"><img src="{{ asset('images/news-2.svg') }}" alt="" loading="lazy"><span
-              class="tag tag--blue">DOCUMENT</span></div>
-          <h3 class="card__title">New Global Social Work Documents Released</h3>
-          <p class="card__text">Read the latest update from IASSW AIETS and explore news, resources and opportunities
-            for educators and practitioners worldwide.</p>
-          <div class="card__meta"><span>Aug 08, 2026</span><a href="#">Read More →</a></div>
-        </article>
-        <article class="card reveal">
-          <div class="card__media"><img src="{{ asset('images/news-3.svg') }}" alt="" loading="lazy"><span
-              class="tag tag--blue">WEBINAR</span></div>
-          <h3 class="card__title">Regional Webinar on Ethical Practice</h3>
-          <p class="card__text">Read the latest update from IASSW AIETS and explore news, resources and opportunities
-            for educators and practitioners worldwide.</p>
-          <div class="card__meta"><span>Aug 08, 2026</span><a href="#">Read More →</a></div>
-        </article>
-      </div>
-    </section>
+        // Expand each active slide into renderable hero frames (1 frame per image on multi-image slides, or 1 frame per video slide)
+        $heroFrames = [];
+        foreach ($heroSlides as $slide) {
+            if ($slide->media_type === 'video' && $slide->video_url) {
+                $heroFrames[] = [
+                    'media_type' => 'video',
+                    'image_url' => $slide->image_path ? $slide->image_url : null,
+                    'video_source_url' => $slide->video_source_url,
+                    'youtube_id' => $slide->youtube_id,
+                    'badge_text' => $slide->badge_text,
+                    'title' => $slide->title,
+                    'title_highlight' => $slide->title_highlight,
+                    'subtitle' => $slide->subtitle,
+                    'primary_btn_text' => $slide->primary_btn_text,
+                    'primary_btn_url' => $slide->primary_btn_url,
+                    'secondary_btn_text' => $slide->secondary_btn_text,
+                    'secondary_btn_url' => $slide->secondary_btn_url,
+                ];
+            } else {
+                foreach ($slide->all_image_urls as $imgUrl) {
+                    $heroFrames[] = [
+                        'media_type' => 'image',
+                        'image_url' => $imgUrl,
+                        'video_source_url' => null,
+                        'youtube_id' => null,
+                        'badge_text' => $slide->badge_text,
+                        'title' => $slide->title,
+                        'title_highlight' => $slide->title_highlight,
+                        'subtitle' => $slide->subtitle,
+                        'primary_btn_text' => $slide->primary_btn_text,
+                        'primary_btn_url' => $slide->primary_btn_url,
+                        'secondary_btn_text' => $slide->secondary_btn_text,
+                        'secondary_btn_url' => $slide->secondary_btn_url,
+                    ];
+                }
+            }
+        }
 
-    <!-- ============ EVENTS ============ -->
-    <section class="container section" id="events">
-      <div class="section__head reveal">
-        <div>
-          <span class="eyebrow eyebrow--navy">UPCOMING EVENTS</span>
-          <h2 class="section__title">Learn | Connect | Collaborate</h2>
-          <p class="section__lead">Explore our upcoming events, conferences, webinars and programs designed to inspire,
-            educate and create global impact</p>
-        </div>
-        <a href="#" class="btn btn--outline">View All →</a>
-      </div>
+        $pillarIcons = [
+            '<path d="M2 9l10-5 10 5-10 5z" /><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5" />',
+            '<circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />',
+            '<circle cx="11" cy="11" r="7" /><path d="M21 21l-5-5" />',
+            '<circle cx="12" cy="12" r="9" /><path d="M12 3v18M3 12h18" /><circle cx="12" cy="12" r="3" />',
+        ];
+    @endphp
 
-      <div class="grid grid--3">
-        <article class="card card--event reveal">
-          <div class="card__media"><img src="{{ asset('images/event-1.svg') }}" alt="" loading="lazy"></div>
-          <div class="event">
-            <div class="event__date"><small>SEP</small><strong>17–19</strong></div>
-            <div>
-              <h3>IASSW Asia-Pacific Conference 2026</h3>
-              <p class="event__loc"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"
-                  stroke-width="2">
-                  <path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z" />
-                  <circle cx="12" cy="10" r="2.5" />
-                </svg>Kuala Lumpur, Malaysia</p>
+    @include('partials.hero-slider', [
+        'heroId' => 'homeHero',
+        'heroFrames' => $heroFrames,
+        'autoplay' => $homeSettings['slider_autoplay'],
+        'interval' => $homeSettings['slider_interval'],
+    ])
+
+    {{-- ================= 2. DYNAMIC ABOUT / WHO WE ARE SECTION ================= --}}
+    <section class="about-sec" id="about">
+        <div class="wrap">
+            <div class="about-wrap">
+                @if (!empty($homeSettings['about_pill']))
+                    <span class="pill">{{ $homeSettings['about_pill'] }}</span>
+                @endif
+                <h2>
+                    {{ $homeSettings['about_heading'] }}
+                    @if (!empty($homeSettings['about_heading_accent']))
+                        <span>{{ $homeSettings['about_heading_accent'] }}</span>
+                    @endif
+                </h2>
+                <p>{{ $homeSettings['about_description'] }}</p>
             </div>
-          </div>
-        </article>
-        <article class="card card--event reveal">
-          <div class="card__media"><img src="{{ asset('images/event-2.svg') }}" alt="" loading="lazy"></div>
-          <div class="event">
-            <div class="event__date"><small>MAR</small><strong>2027</strong></div>
-            <div>
-              <h3>World Social Work Day 2027</h3>
-              <p class="event__loc"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"
-                  stroke-width="2">
-                  <path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z" />
-                  <circle cx="12" cy="10" r="2.5" />
-                </svg>16 March 2027</p>
+
+            <div class="pillars">
+                @foreach ($homeSettings['about_pillars'] as $pIdx => $pillar)
+                    <a class="pillar" href="{{ url($pillar['link_url'] ?: '/about') }}">
+                        <div class="ico"><svg viewBox="0 0 24 24">{!! $pillarIcons[$pIdx % 4] !!}</svg></div>
+                        <h3>{{ $pillar['title'] }}</h3>
+                        <p>{{ $pillar['desc'] }}</p>
+                        <div class="foot"><span class="link">{{ $pillar['link_text'] ?: 'Learn More' }}</span></div>
+                    </a>
+                @endforeach
             </div>
-          </div>
-        </article>
-        <article class="card card--event reveal">
-          <div class="card__media"><img src="{{ asset('images/event-3.svg') }}" alt="" loading="lazy"></div>
-          <div class="event">
-            <div class="event__date"><small>JUN</small><strong>2027</strong></div>
-            <div>
-              <h3>IASSW Europe Regional Conference 2027</h3>
-              <p class="event__loc"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"
-                  stroke-width="2">
-                  <path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z" />
-                  <circle cx="12" cy="10" r="2.5" />
-                </svg>Barcelona, Spain</p>
+        </div>
+    </section>
+
+    {{-- ================= 3. DYNAMIC LATEST NEWS & ANNOUNCEMENTS ================= --}}
+    @php
+        $homeLatestPosts = \Illuminate\Support\Facades\Cache::remember('iassw_home_latest_posts_v1', 300, function () {
+            return \App\Models\WpPost::published()
+                ->posts()
+                ->with('meta')
+                ->orderByDesc('post_date')
+                ->orderByDesc('ID')
+                ->take(5)
+                ->get();
+        });
+        $heroNewsPost = $homeLatestPosts->first();
+        $gridNewsPosts = $homeLatestPosts->slice(1, 4)->values();
+    @endphp
+    <section class="news">
+        <div class="wrap">
+            <div class="news-top">
+                <div>
+                    <span class="pill">{{ $homeSettings['news_pill'] }}</span>
+                    <h2>{{ $homeSettings['news_heading'] }}</h2>
+                </div>
+                <a class="vall" href="{{ url('/news-events#news') }}">View All News &rarr;</a>
             </div>
-          </div>
-        </article>
-      </div>
+            <div class="news-grid">
+                <!-- Left: Single Big Box -->
+                <div class="news-left">
+                    @if ($heroNewsPost)
+                        @php
+                            $heroThumb = $heroNewsPost->thumbnail_url ?: asset('images/news-1.svg');
+                            $heroUrl =
+                                $heroNewsPost->post_type === 'resource'
+                                    ? url('/resources/' . ($heroNewsPost->post_name ?: $heroNewsPost->ID))
+                                    : url('/news/' . ($heroNewsPost->post_name ?: $heroNewsPost->ID));
+                        @endphp
+                        <a class="card feat feat--lg" href="{{ $heroUrl }}">
+                            <div class="img" style="background-image: url('{{ $heroThumb }}')"
+                                data-images="{{ $heroThumb }}">
+                                <span
+                                    class="tag tag--gold">{{ strtoupper($heroNewsPost->primary_category ?: 'FEATURED UPDATE') }}</span>
+                                <div class="feat-content">
+                                    <small>{{ $heroNewsPost->formatted_date }} • IASSW</small>
+                                    <h3>{{ $heroNewsPost->clean_title }}</h3>
+                                </div>
+                            </div>
+                        </a>
+                    @endif
+                </div>
+
+                <!-- Right: 4 Boxes (2x2 Grid) -->
+                <div class="news-right">
+                    <div class="news-subgrid">
+                        @foreach ($gridNewsPosts as $gp)
+                            @php
+                                $gpThumb = $gp->thumbnail_url ?: asset('images/news-1.svg');
+                                $gpUrl =
+                                    $gp->post_type === 'resource'
+                                        ? url('/resources/' . ($gp->post_name ?: $gp->ID))
+                                        : url('/news/' . ($gp->post_name ?: $gp->ID));
+                            @endphp
+                            <a class="card feat feat--sm" href="{{ $gpUrl }}">
+                                <div class="img" style="background-image: url('{{ $gpThumb }}')">
+                                    <span
+                                        class="tag tag--blue">{{ strtoupper($gp->primary_category ?: 'NEWS & UPDATE') }}</span>
+                                    <div class="feat-content">
+                                        <small>{{ $gp->formatted_date }}</small>
+                                        <h4>{{ \Illuminate\Support\Str::limit($gp->clean_title, 78) }}</h4>
+                                    </div>
+                                </div>
+                            </a>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+        </div>
     </section>
 
-    <!-- ============ RESOURCES ============ -->
-    <section class="rs" id="resources">
-      <div class="container">
-        <header class="rs__head reveal">
-          <h2 class="rs__title">Knowledge &amp; Resources</h2>
-          <p class="rs__lead">Discover research, publications, documents and professional learning resources.</p>
-        </header>
-
-        <div class="rs__grid">
-          <a href="#" class="rcard reveal" data-tone="gold">
-            <span class="rcard__num">01</span>
-            <span class="rcard__icon"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6M10 7v6M7 10h6"/></svg></span>
-            <h3>Research &amp; Scholarship</h3>
-            <p>Explore research, evidence and publications</p>
-            <span class="rcard__link">Explore</span>
-          </a>
-          <a href="#" class="rcard reveal" data-tone="blue">
-            <span class="rcard__num">02</span>
-            <span class="rcard__icon"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span>
-            <h3>IASSW Global Documents</h3>
-            <p>Policies, reports and key documents</p>
-            <span class="rcard__link">Explore</span>
-          </a>
-          <a href="#" class="rcard reveal" data-tone="gold">
-            <span class="rcard__num">03</span>
-            <span class="rcard__icon"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5M22 9v6"/></svg></span>
-            <h3>Education &amp; Training</h3>
-            <p>Learning resources for social work education</p>
-            <span class="rcard__link">Explore</span>
-          </a>
-          <a href="#" class="rcard reveal" data-tone="blue">
-            <span class="rcard__num">04</span>
-            <span class="rcard__icon"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7M8 11h5"/></svg></span>
-            <h3>Publications</h3>
-            <p>Books, journals and reports</p>
-            <span class="rcard__link">Explore</span>
-          </a>
-          <a href="#" class="rcard reveal" data-tone="gold">
-            <span class="rcard__num">05</span>
-            <span class="rcard__icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14"/><path d="M10 9.5v5l4.500-2.500z"/></svg></span>
-            <h3>Webinars &amp; Multimedia</h3>
-            <p>Talks, recordings and presentations</p>
-            <span class="rcard__link">Explore</span>
-          </a>
-          <a href="#" class="rcard reveal" data-tone="blue">
-            <span class="rcard__num">06</span>
-            <span class="rcard__icon"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 1.5 6 5"/></svg></span>
-            <h3>Special Interest Groups</h3>
-            <p>Connect around shared professional interests</p>
-            <span class="rcard__link">Explore</span>
-          </a>
+    {{-- ================= 4. DYNAMIC UPCOMING EVENTS & CALLS ================= --}}
+    @php
+        $cmsEvents = \App\Models\Content::where('type', 'event')
+            ->where('published', true)
+            ->orderBy('sort')
+            ->orderByDesc('published_at')
+            ->orderByDesc('id')
+            ->take(6)
+            ->get();
+    @endphp
+    <section class="events">
+        <div class="wrap">
+            <div class="sec-head">
+                <span class="pill">{{ $homeSettings['events_pill'] }}</span>
+                <h2>{{ $homeSettings['events_heading'] }}</h2>
+                <p>{{ $homeSettings['events_subtitle'] }}</p>
+            </div>
+            <div class="filters fl" data-filter=".ev-grid" style="justify-content:center">
+                <button class="on" data-f="all">All Event</button>
+                <button data-f="Conference">Conferences</button>
+                <button data-f="Webinar">Webinars</button>
+                <button data-f="Seminar">Seminars</button>
+                <button data-f="Call for Papers">Calls for Papers</button>
+            </div>
+            <div class="ev-grid">
+                @if ($cmsEvents->isNotEmpty())
+                    @foreach ($cmsEvents as $eIdx => $ev)
+                        @php
+                            $ed = $ev->data ?? [];
+                            $evType = $ed['type'] ?? 'Webinar';
+                            $evTagColor = match (strtolower($evType)) {
+                                'conference' => 'var(--navy)',
+                                'call for papers' => 'var(--gold)',
+                                default => 'var(--blue)',
+                            };
+                            $dateStr = trim(
+                                implode(' ', array_filter([$ed['month'] ?? '', $ed['day'] ?? '', $ed['year'] ?? ''])),
+                            );
+                            $evImgRaw = trim((string) ($ed['image'] ?? ''));
+                            $frameImg = $evImgRaw !== ''
+                                ? (\Illuminate\Support\Str::startsWith($evImgRaw, ['http://', 'https://']) ? $evImgRaw : asset(ltrim($evImgRaw, '/')))
+                                : asset('images/frame-' . (($eIdx % 3) + 1) . '.svg');
+                            $evDetailsUrl = !empty($ed['url']) ? $ed['url'] : url('/news-events#events');
+                        @endphp
+                        <article class="card ev" data-t="{{ $evType }}">
+                            <div class="ph">
+                                <img src="{{ $frameImg }}" alt="{{ $ed['title'] ?? 'IASSW Event' }}" loading="lazy">
+                                <span class="tag" style="background:{{ $evTagColor }}">{{ $evType }}</span>
+                            </div>
+                            <div class="b">
+                                <h3>{{ $ed['title'] ?? 'Upcoming IASSW Event' }}</h3>
+                                @if ($dateStr || !empty($ed['time']))
+                                    <div class="meta">📅
+                                        {{ trim($dateStr . (!empty($ed['time']) ? ' • ' . $ed['time'] : '')) }}</div>
+                                @endif
+                                @if (!empty($ed['mode']) || !empty($ed['series']))
+                                    <div class="meta">📍 {{ $ed['mode'] ?? $ed['series'] }}</div>
+                                @endif
+                                <p>{{ \Illuminate\Support\Str::limit(trim(strip_tags($ed['text'] ?? '')), 155) }}</p>
+                            </div>
+                            <div class="foot">
+                                <span class="link" style="--x:0">{{ $ed['note'] ?: 'Registration Open' }}</span>
+                                <a class="mini" href="{{ $evDetailsUrl }}">Event Details</a>
+                            </div>
+                        </article>
+                    @endforeach
+                @else
+                    <article class="card ev" data-t="Webinar">
+                        <div class="ph">
+                            <img src="{{ asset('images/frame-1.svg') }}"
+                                alt="Global Social Work Ethics &amp; Practice Dialogue" loading="lazy">
+                            <span class="tag" style="background:var(--blue)">Webinar</span>
+                        </div>
+                        <div class="b">
+                            <h3>Global Social Work Ethics &amp; Practice Dialogue</h3>
+                            <div class="meta">📅 November 18, 2026 • 14:00 UTC</div>
+                            <div class="meta">📍 Zoom Platform (Virtual)</div>
+                            <p>A moderated international roundtable discussing ethical dilemmas in disaster response and
+                                social work education across diverse cultural contexts.</p>
+                        </div>
+                        <div class="foot"><span class="link" style="--x:0">Registration Open</span><a class="mini"
+                                href="{{ url('/news-events#events') }}">Registration Details</a></div>
+                    </article>
+                    <article class="card ev" data-t="Call for Papers">
+                        <div class="ph">
+                            <img src="{{ asset('images/frame-2.svg') }}" alt="Special Issue on Social Protection"
+                                loading="lazy">
+                            <span class="tag" style="background:var(--gold)">Call for Papers</span>
+                        </div>
+                        <div class="b">
+                            <h3>Special Issue on Social Protection &amp; Sustainable Development</h3>
+                            <div class="meta">📅 Submission Deadline: Dec 15, 2026</div>
+                            <div class="meta">📍 IASSW Partner Journals</div>
+                            <p>Inviting academic manuscripts, empirical studies, and pedagogical innovations addressing
+                                universal social protection schemes and community resilience.</p>
+                        </div>
+                        <div class="foot"><span class="link" style="--x:0">Open Submission</span><a class="mini"
+                                href="{{ url('/news-events#events') }}">View all guidelines</a></div>
+                    </article>
+                    <article class="card ev" data-t="Conference">
+                        <div class="ph">
+                            <img src="{{ asset('images/frame-3.svg') }}"
+                                alt="Asia-Pacific Regional Social Work Education Seminar" loading="lazy">
+                            <span class="tag" style="background:var(--navy)">Conference</span>
+                        </div>
+                        <div class="b">
+                            <h3>Asia-Pacific Regional Social Work Education Seminar</h3>
+                            <div class="meta">📅 January 22–24, 2027</div>
+                            <div class="meta">📍 Bangkok, Thailand &amp; Hybrid</div>
+                            <p>Convening regional educators and UN ESCAP representatives to discuss curriculum harmonisation
+                                and community-based welfare innovations.</p>
+                        </div>
+                        <div class="foot"><span class="link" style="--x:0">Early Bird Open</span><a class="mini"
+                                href="{{ url('/news-events#events') }}">Registration Details</a></div>
+                    </article>
+                @endif
+            </div>
+            <div class="ctr"><a class="cta cta-o" href="{{ url('/news-events#events') }}">View All Events</a></div>
         </div>
-
-        <div class="rs__cta reveal"><a href="#" class="btn btn--navy">Browse All Resources &nbsp;→</a></div>
-      </div>
     </section>
 
-    <!-- ============ NEWSLETTER ============ -->
-    <section class="newsletter">
-      <div class="container newsletter__inner">
-        <div class="newsletter__text">
-          <span class="newsletter__eyebrow">STAY CONNECTED</span>
-          <h2>Get the latest Updates</h2>
-          <p>Subscribe to our Newsletter for news, events , resources and opportunities delivered straight to your
-            inbox.</p>
+    {{-- ================= 5. EXPLORE KNOWLEDGE & RESOURCES ================= --}}
+    <section class="res">
+        <div class="wrap">
+            <div class="sec-head">
+                <span class="pill">{{ $homeSettings['resources_pill'] }}</span>
+                <h2>{{ $homeSettings['resources_heading'] }}</h2>
+                <p>{{ $homeSettings['resources_subtitle'] }}</p>
+            </div>
+            <div class="res-grid">
+                <article class="card rc">
+                    <div class="ico"><svg viewBox="0 0 24 24">
+                            <path d="M2 9l10-5 10 5-10 5z" />
+                            <path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5" />
+                        </svg></div>
+                    <h3>Social Work Education &amp; Training</h3>
+                    <p>Curriculum frameworks, faculty development tools, and pedagogical best practices for tertiary
+                        institutions.</p>
+                    <div class="feat-note">📌 Featured: Global Social Work Statement of Ethical Principles</div>
+                    <div class="foot"><a class="link" href="{{ route('resources.category', 'education') }}">Explore
+                            Resources</a></div>
+                </article>
+                <article class="card rc">
+                    <div class="ico"><svg viewBox="0 0 24 24">
+                            <path d="M6 3h9l4 4v14H6z" />
+                            <path d="M14 3v5h5M9 13h7M9 17h7" />
+                        </svg></div>
+                    <h3>IASSW Global Documents</h3>
+                    <p>Official declarations, organisational bylaws, guidelines, and international statements on social work
+                        education.</p>
+                    <div class="feat-note">📌 Featured: Global Standards for Social Work Education and Training</div>
+                    <div class="foot"><a class="link"
+                            href="{{ route('resources.category', 'global-documents') }}">Explore Resources</a></div>
+                </article>
+                <article class="card rc">
+                    <div class="ico"><svg viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="7" />
+                            <path d="M21 21l-5-5" />
+                        </svg></div>
+                    <h3>Research &amp; Scholarship</h3>
+                    <p>Transnational research publications, comparative studies, and academic grants documentation.</p>
+                    <div class="feat-note">📌 Featured: International Journal of Social Work Education</div>
+                    <div class="foot"><a class="link" href="{{ route('resources.category', 'research') }}">Explore
+                            Resources</a></div>
+                </article>
+                <article class="card rc">
+                    <div class="ico"><svg viewBox="0 0 24 24">
+                            <path d="M4 4h7a3 3 0 013 3v13a2 2 0 00-2-2H4zM20 4h-6M20 4v14h-6" />
+                        </svg></div>
+                    <h3>Publications</h3>
+                    <p>Books, newsletters, conference proceedings, and special edition reports published by IASSW members.
+                    </p>
+                    <div class="feat-note">📌 Featured: IASSW Quarterly Newsletters &amp; Monographs</div>
+                    <div class="foot"><a class="link"
+                            href="{{ route('resources.category', 'publications') }}">Explore Resources</a></div>
+                </article>
+                <article class="card rc">
+                    <div class="ico"><svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
+                        </svg></div>
+                    <h3>Policy &amp; Advocacy</h3>
+                    <p>Briefs submitted to the United Nations ECOSOC, human rights declarations, and social protection
+                        papers.</p>
+                    <div class="feat-note">📌 Featured: UN Consultative Status Position Papers</div>
+                    <div class="foot"><a class="link"
+                            href="{{ route('resources.category', 'policy-advocacy') }}">Explore Resources</a></div>
+                </article>
+                <article class="card rc">
+                    <div class="ico"><svg viewBox="0 0 24 24">
+                            <rect x="3" y="5" width="18" height="14" rx="2" />
+                            <path d="M10 9l5 3-5 3z" />
+                        </svg></div>
+                    <h3>Webinars &amp; Multimedia</h3>
+                    <p>Recorded webinars, podcast episodes, and video tutorials on social work education and UN day
+                        commemorations.</p>
+                    <div class="feat-note">📌 Featured: IASSW &amp; Power Us Joint Webinars &amp; UN Days</div>
+                    <div class="foot"><a class="link"
+                            href="{{ route('resources.category', 'webinars-multimedia') }}">Explore Resources</a></div>
+                </article>
+            </div>
+            <div class="ctr"><a class="cta cta-o" href="{{ url('/resources') }}">Explore All Resources</a></div>
         </div>
-        <form class="newsletter__form" id="newsletterForm" novalidate>
-          <input type="email" id="email" placeholder="Enter your email address" aria-label="Email address" required>
-          <button type="submit" class="btn btn--gold">Subscribe</button>
-          <p class="form-msg" id="formMsg" role="status"></p>
-        </form>
-        <div class="follow">
-          <h3>Follow us IASSW</h3>
-          <div class="follow__icons">
-            <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="#fff">
-                <path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z" />
-              </svg></a>
-            <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="#fff">
-                <path
-                  d="M5 9h3v10H5zM6.5 4a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zM10 9h3v1.4c.5-.9 1.6-1.6 3.1-1.6 3 0 3.9 1.9 3.9 4.6V19h-3v-5c0-1.3-.3-2.3-1.7-2.3-1.5 0-2.3 1-2.3 2.4V19h-3z" />
-              </svg></a>
-            <a href="#" aria-label="RSS"><svg viewBox="0 0 24 24" fill="#fff">
-                <circle cx="6" cy="18" r="2" />
-                <path d="M4 4v3a13 13 0 0 1 13 13h3A16 16 0 0 0 4 4zm0 6v3a7 7 0 0 1 7 7h3a10 10 0 0 0-10-10z" />
-              </svg></a>
-            <a href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="#fff">
-                <path
-                  d="M17.5 4h3l-6.6 7.5L21.700 20h-6l-4.700-6-5.300 6H2.700l7-8L2.300 4h6.200l4.200 5.500zM16.400 18.300h1.700L7.700 5.600H5.900z" />
-              </svg></a>
-          </div>
-        </div>
-      </div>
     </section>
+
 @endsection

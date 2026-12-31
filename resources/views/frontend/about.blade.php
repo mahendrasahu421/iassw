@@ -1,232 +1,389 @@
 @extends('layouts.master')
-
-@section('title', 'About Us – IASSW AIETS')
-@section('meta_description', 'About IASSW – the global voice for social work education, committed to excellence, social justice and global collaboration.')
-
-@push('styles')
-  <link rel="stylesheet" href="{{ asset('css/about.css') }}">
-@endpush
+@section('title', 'About IASSW – IASSW AIETS')
 
 @section('content')
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-      <symbol id="i-cap" viewBox="0 0 24 24">
-        <path d="M2 9l10-5 10 5-10 5z" />
-        <path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5" />
-      </symbol>
-      <symbol id="i-people" viewBox="0 0 24 24">
-        <circle cx="8" cy="8" r="3" />
-        <circle cx="17" cy="9" r="2.5" />
-        <path d="M2 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 1.5 6 5" />
-      </symbol>
-      <symbol id="i-book" viewBox="0 0 24 24">
-        <path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z" />
-        <path d="M4 21V5M8 7h7" />
-      </symbol>
-      <symbol id="i-leaf" viewBox="0 0 24 24">
-        <path d="M20 4C9 4 4 9 4 15a5 5 0 0 0 5 5c6 0 11-5 11-16z" />
-        <path d="M4 20c3-6 7-9 11-11" />
-      </symbol>
-      <symbol id="i-scale" viewBox="0 0 24 24">
-        <path d="M12 3v18M6 21h12M4 7h16" />
-        <path d="M4 7l-2.5 7a3 3 0 0 0 5 0zM20 7l-2.5 7a3 3 0 0 0 5 0z" />
-      </symbol>
-      <symbol id="i-globe" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="9" />
-        <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
-      </symbol>
-      <symbol id="i-plus" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="9" />
-        <path d="M12 8v8M8 12h8" />
-      </symbol>
-      <symbol id="i-doc" viewBox="0 0 24 24">
-        <path d="M6 3h8l4 4v14H6z" />
-        <path d="M14 3v4h4M9 12h6M9 16h6" />
-      </symbol>
-      <symbol id="i-down" viewBox="0 0 24 24">
-        <path d="M12 4v11M7 11l5 5 5-5M5 20h14" />
-      </symbol>
-      <symbol id="i-building" viewBox="0 0 48 48">
-        <path d="M6 42h36M10 42V18l14-8 14 8v24M18 42V30h12v12M16 22h4M28 22h4" />
-      </symbol>
-      <symbol id="i-pin" viewBox="0 0 48 48">
-        <path d="M24 44S10 32 10 20a14 14 0 0 1 28 0c0 12-14 24-14 24z" />
-        <circle cx="24" cy="20" r="5" />
-      </symbol>
-      <symbol id="i-eye" viewBox="0 0 48 48">
-        <path d="M3 24s8-14 21-14 21 14 21 14-8 14-21 14S3 24 3 24z" />
-        <circle cx="24" cy="24" r="6" />
-      </symbol>
-    </svg>
+    @php
+        $heroFrames = [];
+        foreach (['about-hero.png'] as $image) {
+            $heroFrames[] = [
+                'media_type' => 'image',
+                'image_url' => asset('images/' . $image),
+                'title' => 'About IASSW',
+                'subtitle' => 'Connecting social work educators and advancing social work education worldwide.',
+                'primary_btn_text' => 'Discover Who We Are',
+                'primary_btn_url' => '/about/who-we-are',
+                'secondary_btn_text' => 'Explore Our History',
+                'secondary_btn_url' => '/about/history',
+            ];
+        }
+    @endphp
+    @include('partials.hero-slider', ['heroId' => 'aboutHero', 'heroFrames' => $heroFrames])
 
-    <!-- ============ HERO ============ -->
-    <section class="hero hero--about">
-      <div class="container hero__content">
-        <h1 class="hero__title">About IASSW</h1>
-        <p class="hero__text">IASSW is the global voice for social work education, committed to excellence in education,
-          social justice and global collaboration.</p>
-      </div>
-    </section>
+    @include('partials.breadcrumb', [
+        'items' => [
+            ['label' => 'About Us'],
+        ],
+        'badge' => 'Global Academic Voice Since 1928',
+        'badgeIcon' => '🏛️',
+    ])
 
-    <!-- ============ WHO WE ARE ============ -->
-    <section class="container who">
-      <div class="panel who__text reveal">
-        <span class="kicker">WHO WE ARE</span>
-        <h2>A Global Voice for Social Work</h2>
-        <p>The International Association of Schools of Social Work (IASSW) is a worldwide network of social work
-          educational institutions, individuals and organizations. We connect and strengthen schools, educators,
-          researchers and practitioners to advance knowledge, build capacity and promote social justice globally.</p>
-      </div>
-      <div class="who__img reveal"><img src="{{ asset('images/who.svg') }}" alt="Hands holding a globe" loading="lazy"></div>
-      <div class="panel download reveal">
-        <span class="kicker">DOWNLOAD</span>
-        <ul>
-          <li><a href="#"><i class="ico"><svg><use href="#i-doc" /></svg></i><span>IASSW Overview</span><svg class="dl"><use href="#i-down" /></svg></a></li>
-          <li><a href="#"><i class="ico"><svg><use href="#i-doc" /></svg></i><span>Strategic Plan</span><svg class="dl"><use href="#i-down" /></svg></a></li>
-          <li><a href="#"><i class="ico"><svg><use href="#i-doc" /></svg></i><span>Annual Report</span><svg class="dl"><use href="#i-down" /></svg></a></li>
-          <li><a href="#"><i class="ico"><svg><use href="#i-doc" /></svg></i><span>Brochure</span><svg class="dl"><use href="#i-down" /></svg></a></li>
-          <li><a href="#"><i class="ico"><svg><use href="#i-doc" /></svg></i><span>Annual Report</span><svg class="dl"><use href="#i-down" /></svg></a></li>
-          <li><a href="#"><i class="ico"><svg><use href="#i-doc" /></svg></i><span>Brochure</span><svg class="dl"><use href="#i-down" /></svg></a></li>
-        </ul>
-      </div>
-    </section>
+    {{-- ============ SECTION 2: WHO WE ARE (ABOUT US FIGMA UI) ============ --}}
+    <section class="sec about-who-sec" id="who">
+        <div class="wrap">
+            <div class="about-who-grid">
+                <div class="about-who-content">
+                    <span class="about-who-pill">Who We Are</span>
+                    <h2 class="about-who-title">The International Association of Schools of Social Work (IASSW)</h2>
+                    <p class="about-who-desc">
+                        The International Association of Schools of Social Work (IASSW) is the worldwide association of
+                        schools of social work, tertiary-level social work educational programmes, and social work
+                        educators.
+                    </p>
+                    <p class="about-who-desc about-who-desc--last">
+                        IASSW promotes the development of social work education throughout the world, develops standards
+                        for social work education, encourages international exchange, and provides a global voice for
+                        social work educators.
+                    </p>
+                    <a class="about-who-btn" href="{{ url('/about/who-we-are') }}">Discover Who We Are</a>
+                </div>
 
-    <!-- ============ STATS ============ -->
-    <section class="container stats-wrap">
-      <div class="stats reveal">
-        <div class="stat"><svg class="stat__ico"><use href="#i-building" /></svg><strong>~<span data-count="500">500</span></strong><span>Member Institutions</span></div>
-        <div class="stat"><svg class="stat__ico"><use href="#i-globe" /></svg><strong><span data-count="100">100</span>+</strong><span>Countries</span></div>
-        <div class="stat"><svg class="stat__ico"><use href="#i-pin" /></svg><strong><span data-count="5">5</span></strong><span>Global Regions</span></div>
-        <div class="stat"><svg class="stat__ico"><use href="#i-people" /></svg><strong>Thousands</strong><span>of Educators &amp; Practitioners</span></div>
-        <div class="stat"><svg class="stat__ico"><use href="#i-eye" /></svg><strong>One Vision</strong><span>Stronger Social Work Education for All</span></div>
-      </div>
-    </section>
-
-    <!-- ============ PRESIDENT ============ -->
-    <section class="container feature feature--president reveal" id="presidents">
-      <div class="feature__img"><img src="{{ asset('images/president.svg') }}" alt="Antoinette Lombard" loading="lazy"></div>
-      <div class="feature__body">
-        <h2>President of IASSW</h2>
-        <p class="person"><strong>Antoinette Lombard</strong><br><a href="mailto:antoinette.lombard@up.ac.za">antoinette.lombard@up.ac.za</a></p>
-        <p>Position within Board of Directors and Terms of Serving: President, (2024 to 2028.)</p>
-        <p>Affiliation and Position (other than IASSW): (Degrees): Professor in Social Work, University of Pretoria, South Africa</p>
-        <a href="#" class="btn btn--navy">View full Profile</a>
-      </div>
-    </section>
-
-    <!-- ============ GOVERNANCE ============ -->
-    <section class="container feature feature--rev reveal" id="governance">
-      <div class="feature__body">
-        <h2>Governance &amp; Leadership</h2>
-        <p>IASSW is guided by a dedicated leadership team and a robust governance structure that ensures transparency,
-          accountability and strategic direction. Our leadership works collaboratively to advance the organisation’s
-          mission, strengthen international partnerships and support the development of social work education, research
-          and practice. Through effective governance, IASSW brings together leaders and representatives from different
-          regions to promote collaboration, shared responsibility and meaningful global engagement. This structure helps
-          ensure that the organisation remains responsive to the evolving needs of the social work profession and the
-          communities it serves.</p>
-        <a href="#" class="btn btn--navy">Learn More</a>
-      </div>
-      <div class="feature__img"><img src="{{ asset('images/governance.svg') }}" alt="Boardroom" loading="lazy"></div>
-    </section>
-
-    <!-- ============ SECRETARIAT ============ -->
-    <section class="container secretariat reveal" id="secretariat">
-      <div class="secretariat__text">
-        <h2>IASSW Secretariat</h2>
-        <p>The IASSW Secretariat provides essential operational and administrative support to the organisation, helping
-          coordinate activities, programmes and communications across its global network.</p>
-        <p>The Secretariat works closely with the leadership, members, committees and regional representatives to ensure
-          effective coordination and smooth implementation of IASSW initiatives. It also supports communication,
-          membership engagement, meetings, events and day-to-day organisational activities.</p>
-        <a href="#" class="btn btn--navy">Learn More</a>
-      </div>
-      <div class="secretariat__img"><img src="{{ asset('images/secretariat.svg') }}" alt="Secretariat team at work" loading="lazy"></div>
-      <ul class="secretariat__list">
-        <li>
-          <h3>Coordination</h3>
-          <p>Supporting IASSW activities, meetings and programmes.</p>
-        </li>
-        <li>
-          <h3>Member Support</h3>
-          <p>Facilitating communication and engagement with members.</p>
-        </li>
-        <li>
-          <h3>Global Operations</h3>
-          <p>Connecting leadership, committees and regional representatives.</p>
-        </li>
-      </ul>
-    </section>
-
-    <!-- ============ COMMITTEES ============ -->
-    <section class="committees" id="committees">
-      <div class="container">
-        <h2 class="committees__title reveal">Committees, Taskforces &amp; Special Interest Groups</h2>
-        <p class="committees__lead reveal">IASSW’s committees, taskforces and Special Interest Groups (SIGs) bring
-          together experts and members to work on key issues, drive innovation and support the profession’s development.
-        </p>
-        <div class="committees__grid">
-          <a href="#" class="ccard reveal"><svg><use href="#i-cap" /></svg>
-            <h3>Academic Affairs Committee</h3>
-            <p>Supports key academic and educational priorities within IASSW.</p>
-          </a>
-          <a href="#" class="ccard reveal"><svg><use href="#i-people" /></svg>
-            <h3>Gender &amp; Diversity Taskforce</h3>
-            <p>Promotes attention to gender equality, diversity, inclusion and related social justice issues.</p>
-          </a>
-          <a href="#" class="ccard reveal"><svg><use href="#i-book" /></svg>
-            <h3>Research &amp; Publications</h3>
-            <p>Supports research collaboration, knowledge sharing and publications.</p>
-          </a>
-          <a href="#" class="ccard reveal"><svg><use href="#i-leaf" /></svg>
-            <h3>Climate Justice Taskforce</h3>
-            <p>Addresses climate change, sustainability, disasters and environmental justice in social work.</p>
-          </a>
-          <a href="#" class="ccard reveal"><svg><use href="#i-scale" /></svg>
-            <h3>Ethics &amp; Standards Committee</h3>
-            <p>Focuses on ethical principles and standards related to social work education and practice.</p>
-          </a>
-          <a href="#" class="ccard reveal"><svg><use href="#i-people" /></svg>
-            <h3>Special Interest Groups (SIGs)</h3>
-            <p>Connects members around shared academic, professional and social work interests.</p>
-          </a>
-          <a href="#" class="ccard reveal"><svg><use href="#i-globe" /></svg>
-            <h3>Global South Taskforce</h3>
-            <p>Supports perspectives, collaboration and priorities relevant to the Global South.</p>
-          </a>
-          <a href="#" class="ccard reveal"><svg><use href="#i-plus" /></svg>
-            <h3>And More</h3>
-            <p>Explore additional IASSW committees, taskforces and groups.</p>
-          </a>
+                <div class="about-who-card">
+                    <div class="about-who-card__media">
+                        <img src="{{ asset('images/about-standards.svg') }}"
+                             alt="IASSW AIETS – Global Academic Standards"
+                             loading="lazy">
+                    </div>
+                    <div class="about-who-card__footer">
+                        <h3>Global Academic Standards</h3>
+                        <p>Supporting accredited social work schools across all five global regions.</p>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="committees__cta"><a href="#" class="btn btn--navy">Learn More</a></div>
-      </div>
     </section>
 
-    <!-- ============ REPRESENTATION + STATEMENTS ============ -->
-    <section class="container bottom">
-      <div class="rep reveal" id="representation">
-        <div class="rep__text">
-          <h2>Global Representation</h2>
-          <ul>
-            <li><i style="background:#1a8ca6"></i>Africa (ASSWA)</li>
-            <li><i style="background:#058cd9"></i>Asia-Pacific (APASWE)</li>
-            <li><i style="background:#7530f5"></i>Europe (EASSW)</li>
-            <li><i style="background:#fc4c05"></i>Latin America (ALAEITS)</li>
-            <li><i style="background:#fea809"></i>North America (NACASSW)</li>
-          </ul>
-        </div>
-        <img class="rep__map" src="{{ asset('images/map.svg') }}" alt="World map of IASSW regions" loading="lazy">
-        <p class="rep__note">Active in <strong>100+</strong> countries through our member institutions and partners.</p>
-      </div>
+    @php
+        $history = \App\Models\Content::rows('history', 3) ?: [
+            [
+                '1928',
+                'First International Conference',
+                'Tracing roots to Paris in 1928, establishing the international committee for schools of social work.',
+                'history-1.svg',
+            ],
+            [
+                'Post-WWII',
+                'Reconstitution & UN Status',
+                'Reconstituted to rebuild welfare systems globally and achieve official consultative status with the UN.',
+                'history-2.svg',
+            ],
+            [
+                'Present Day',
+                'Global Accreditation & Standards',
+                'Uniting hundreds of university schools worldwide with robust global educational standards and ethics.',
+                'history-3.svg',
+            ],
+        ];
+        $presRecords = \App\Models\Content::where('type', 'president')
+            ->where('published', true)
+            ->orderBy('sort')
+            ->orderBy('id')
+            ->limit(3)
+            ->get();
+        $gov = \App\Models\Content::rows('governance', 3) ?: [
+            [
+                'Supreme Body',
+                'General Assembly',
+                'Comprises all members, meeting during World Conferences to vote on policies and elect officers.',
+                'var(--blue)',
+            ],
+            [
+                'Policy & Oversight',
+                'Board of Directors',
+                'Governs the association between assemblies, featuring regional representatives from all 5 global zones.',
+                'var(--blue)',
+            ],
+            [
+                'Executive Officers',
+                'Executive Committee',
+                'Includes President, Vice-President, Treasurer, and Secretary managing operational execution.',
+                'var(--blue)',
+            ],
+        ];
+    @endphp
 
-      <div class="stmt reveal" id="statements">
-        <h2>Statements &amp; Positions</h2>
-        <ul>
-          <li><a href="#"><i class="ico"><svg><use href="#i-doc" /></svg></i>Social Work and Human Rights</a></li>
-          <li><a href="#"><i class="ico"><svg><use href="#i-doc" /></svg></i>Climate Justice and Sustainability</a></li>
-          <li><a href="#"><i class="ico"><svg><use href="#i-doc" /></svg></i>Ethics in Social Work Education</a></li>
-          <li><a href="#"><i class="ico"><svg><use href="#i-doc" /></svg></i>Global Solidarity and Peace</a></li>
-        </ul>
-      </div>
+    <section class="sec sec--tint" id="history">
+        <div class="wrap">
+            @include('partials.head', [
+                'pill' => 'Journey Since 1928',
+                'h' => 'Our History & Heritage',
+                'all' => ['Explore all Our History', url('/about/history')],
+            ])
+            <div class="g g3">
+                @foreach ($history as $x)
+                    <article class="card">
+                        <div class="media" style="--img:url('{{ \App\Models\Content::img($x[3] ?? 'history-1.svg') }}')"></div>
+                        <div class="cb"><span class="date">{{ $x[0] }}</span>
+                            <h3>{{ $x[1] }}</h3>
+                            <p>{{ strip_tags($x[2]) }}</p>
+                        </div>
+                    </article>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    <section class="sec" id="presidents">
+        <div class="wrap">
+            @include('partials.head', [
+                'pill' => 'Leadership History',
+                'h' => 'IASSW Presidents',
+                'all' => ['View All Presidents', url('/about/presidents')],
+            ])
+            <div class="g g3">
+                @foreach ($presRecords as $i => $rec)
+                    @php
+                        $pd = $rec->data ?? [];
+                        $pImg = \App\Models\Content::img($pd['image'] ?? 'president-1.svg');
+                        $isCurr = !empty($pd['is_current']) || $i === 0;
+                    @endphp
+                    <article class="card pres">
+                        <div class="media" style="--img:url('{{ $pImg }}')">
+                            @if ($isCurr && !empty($pd['tag']))
+                                <span class="tag" style="background:var(--gold)">{{ $pd['tag'] }}</span>
+                            @elseif ($i === 0)
+                                <span class="tag" style="background:var(--gold)">Current President</span>
+                            @endif
+                        </div>
+                        <div class="cb">
+                            <h3>{{ $pd['name'] ?? '' }}</h3>
+                            <p>{{ \Illuminate\Support\Str::limit(strip_tags($pd['text'] ?? ''), 120) }}</p>
+                        </div>
+                        <div class="foot">
+                            <span class="date">{{ $pd['term'] ?? '' }}</span>
+                            <a class="mini" href="{{ url('/about/presidents') }}">View Bio</a>
+                        </div>
+                    </article>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    <section class="sec sec--tint" id="governance">
+        <div class="wrap">
+            @include('partials.head', [
+                'pill' => 'Constitutional Structure',
+                'h' => 'IASSW Governance',
+                'all' => ['Explore Governance', url('/about/governance')],
+            ])
+            <div class="g g3">
+                @foreach ($gov as $x)
+                    <article class="card">
+                        <div class="cb"><span class="tag"
+                                style="background:{{ $x[3] }}">{{ $x[0] }}</span>
+                            <h3>{{ $x[1] }}</h3>
+                            <p>{{ $x[2] }}</p>
+                        </div>
+                    </article>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    <section class="sec" id="secretariat">
+        <div class="wrap split">
+            <div>
+                <span class="pill">Administration Office</span>
+                <h2>IASSW Secretariat</h2>
+                <p>The IASSW Secretariat coordinates international operations, institutional memberships, board meetings,
+                    and global communications.</p>
+                <div class="ct">✉ Official Email: secretariat@iassw-aiets.org</div>
+                <div class="ct">🌐 Official Website: www.iassw-aiets.org</div><br>
+                <a class="cta cta-o" href="{{ url('/about/secretariat') }}">Contact Secretariat &rarr;</a>
+            </div>
+            <div class="photo" style="--img:url('{{ asset('images/headquater.svg') }}')"><b>Global Academic
+                    Standards<small>Supporting accredited social work schools across all five global regions.</small></b>
+            </div>
+        </div>
+    </section>
+    <section class="sec sec--committees" id="committees">
+        <div class="wrap">
+            <div class="sh">
+                <div>
+                    <span class="pill">Collaborative Networks</span>
+                    <h2>Committees, Taskforces &amp; Special Interest Groups</h2>
+                </div>
+                <a class="btn-explore-group" href="{{ url('/sigs') }}">Explore All Group &rarr;</a>
+            </div>
+
+            @php
+                $committees = [
+                    [
+                        'tag' => 'Education',
+                        'img' => 'history-1.svg',
+                        'title' => 'Education Committee',
+                        'desc' =>
+                            'Focuses on global standards, curriculum guidelines, and innovative pedagogical approaches in social work education.',
+                        'link' => 'Explore Committee',
+                        'url' => url('/about/committees'),
+                    ],
+                    [
+                        'tag' => 'Education',
+                        'img' => 'history-1.svg',
+                        'title' => 'Research & Publications',
+                        'desc' =>
+                            'Promotes international research collaboration and oversees academic journals supported by IASSW.',
+                        'link' => 'Explore Publications',
+                        'url' => url('/research-projects'),
+                    ],
+                    [
+                        'tag' => 'Education',
+                        'img' => 'history-1.svg',
+                        'title' => 'Special Interest Groups (SIGs)',
+                        'desc' =>
+                            'Member-led groups focusing on specialised themes such as ageing, mental health, and child welfare.',
+                        'link' => 'Explore SIGs',
+                        'url' => url('/sigs'),
+                    ],
+                ];
+            @endphp
+            <div class="g g3">
+                @foreach ($committees as $committee)
+                    <article class="card committee-card">
+                        <div class="media" style="--img:url('{{ asset('images/' . $committee['img']) }}')">
+                            <span class="tag tag--edu">{{ $committee['tag'] }}</span>
+                        </div>
+                        <div class="cb">
+                            <h3>{{ $committee['title'] }}</h3>
+                            <p>{{ $committee['desc'] }}</p>
+                        </div>
+                        <div class="foot">
+                            <a class="link" href="{{ $committee['url'] }}">{{ $committee['link'] }} &rarr;</a>
+                        </div>
+                    </article>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    <section class="sec sec--representation" id="representation">
+        <div class="wrap">
+            <div class="sh">
+                <div>
+                    <span class="pill">International Presence</span>
+                    <h2>Global Representation and United Nations Partnerships</h2>
+                </div>
+                <a class="btn-explore-group" href="{{ url('/about/representation') }}">Explore Global Representation &rarr;</a>
+            </div>
+            @php
+                $regions = [
+                    [
+                        'name' => 'Africa',
+                        'desc' =>
+                            'Supporting educational development and professional standards across African universities.',
+                        'is_un' => false,
+                    ],
+                    [
+                        'name' => 'Asia-Pacific',
+                        'desc' => 'Fostering academic exchange, regional conferences, and curriculum innovation.',
+                        'is_un' => false,
+                    ],
+                    [
+                        'name' => 'Europe',
+                        'desc' => 'Collaborating through EASSW on Bologna process alignment and research.',
+                        'is_un' => false,
+                    ],
+                    [
+                        'name' => 'Latin America',
+                        'desc' => 'Advancing critical social work education and participatory community practice.',
+                        'is_un' => false,
+                    ],
+                    [
+                        'name' => 'North America',
+                        'desc' => 'Connecting schools in Canada and the USA with global educational networks.',
+                        'is_un' => false,
+                    ],
+                    [
+                        'name' => 'United Nations Status',
+                        'desc' => 'IASSW maintains official consultative status with the United Nations globally.',
+                        'tag' => 'UN Representation',
+                        'is_un' => true,
+                    ],
+                ];
+            @endphp
+            <div class="rep-grid">
+                @foreach ($regions as $region)
+                    <div class="rep-card {{ $region['is_un'] ? 'rep-card--un' : '' }}">
+                        @if ($region['is_un'] && !empty($region['tag']))
+                            <span class="rep-card__tag">{{ $region['tag'] }}</span>
+                        @endif
+                        <div class="rep-card__header">
+                            @if ($region['is_un'])
+                                <img class="rep-card__icon" src="{{ asset('images/us-flag-round.svg') }}" alt="UN Status"
+                                    width="20" height="20">
+                            @else
+                                <img class="rep-card__icon" src="{{ asset('images/globe-icon.svg') }}"
+                                    alt="{{ $region['name'] }}" width="20" height="20">
+                            @endif
+                            <h3 class="rep-card__title">{{ $region['name'] }}</h3>
+                        </div>
+                        <p class="rep-card__desc">{{ $region['desc'] }}</p>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ STATEMENTS & POLICY POSITIONS ============ -->
+    <section class="sec sec--statements" id="statements">
+        <div class="wrap">
+            <div class="sh">
+                <div>
+                    <span class="pill">Official Resources</span>
+                    <h2>Statements &amp; Policy Positions</h2>
+                </div>
+                <a class="btn-explore-group" href="{{ url('/about/statements') }}">View Statements &amp; Positions &rarr;</a>
+            </div>
+            @php
+                $statements = [
+                    [
+                        'tag' => 'Educational Standard',
+                        'title' => 'Global Standards for Social Work Education and Training',
+                        'desc' => 'Defines international benchmarks for curriculum design and field practicum quality.',
+                        'link' => url('/resources'),
+                    ],
+                    [
+                        'tag' => 'Ethical Principles',
+                        'title' => 'Global Social Work Statement of Ethical Principles',
+                        'desc' => 'Outlines core ethical commitments to human rights and professional integrity.',
+                        'link' => url('/resources'),
+                    ],
+                ];
+            @endphp
+            <div class="stmt-list">
+                @foreach ($statements as $stmt)
+                    <div class="stmt-card">
+                        <div class="stmt-card__content">
+                            <span class="stmt-tag">{{ $stmt['tag'] }}</span>
+                            <h3 class="stmt-card__title">{{ $stmt['title'] }}</h3>
+                            <p class="stmt-card__desc">{{ $stmt['desc'] }}</p>
+                        </div>
+                        <a href="{{ $stmt['link'] }}" class="btn-statement">Read Statement</a>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ TOGETHER, ADVANCING SOCIAL WORK EDUCATION BANNER ============ -->
+    <section class="about-banner">
+        <div class="wrap about-banner__wrap">
+            <h2 class="about-banner__title">Together, Advancing Social Work Education</h2>
+            <p class="about-banner__desc">Discover how IASSW connects social work educators, advances knowledge and supports
+                a more just and equitable world.</p>
+            <div class="about-banner__actions">
+                <a href="{{ url('/about') }}" class="btn-banner-gold">Explore IASSW &rarr;</a>
+                <a href="{{ url('/members') }}" class="btn-banner-light">Become a Member &rarr;</a>
+            </div>
+        </div>
     </section>
 @endsection

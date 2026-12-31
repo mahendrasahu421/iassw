@@ -1,0 +1,15 @@
+[1216/172111.180:ERROR:content\browser\gpu\gpu_process_host.cc:1005] GPU process exited unexpectedly: exit_code=-1073741515
+[1216/172111.181:WARNING:content\browser\gpu\gpu_process_host.cc:1447] The GPU process has crashed 1 time(s)
+[1216/172141.827:ERROR:content\browser\gpu\gpu_process_host.cc:1005] GPU process exited unexpectedly: exit_code=-1073741515
+[1216/172141.828:WARNING:content\browser\gpu\gpu_process_host.cc:1447] The GPU process has crashed 1 time(s)
+[1216/172141.858:ERROR:content\browser\gpu\gpu_process_host.cc:1005] GPU process exited unexpectedly: exit_code=-1073741515
+[1216/172141.858:WARNING:content\browser\gpu\gpu_process_host.cc:1447] The GPU process has crashed 2 time(s)
+[1216/172141.887:ERROR:content\browser\gpu\gpu_process_host.cc:1005] GPU process exited unexpectedly: exit_code=-1073741515
+[1216/172141.888:WARNING:content\browser\gpu\gpu_process_host.cc:1447] The GPU process has crashed 3 time(s)
+[1216/172141.923:ERROR:content\browser\gpu\gpu_process_host.cc:1005] GPU process exited unexpectedly: exit_code=-1073741515
+[1216/172141.923:WARNING:content\browser\gpu\gpu_process_host.cc:1447] The GPU process has crashed 4 time(s)
+[1216/172141.952:ERROR:content\browser\gpu\gpu_process_host.cc:1005] GPU process exited unexpectedly: exit_code=-1073741515
+[1216/172141.952:WARNING:content\browser\gpu\gpu_process_host.cc:1447] The GPU process has crashed 5 time(s)
+[1216/172141.979:ERROR:content\browser\gpu\gpu_process_host.cc:1005] GPU process exited unexpectedly: exit_code=-1073741515
+[1216/172141.979:WARNING:content\browser\gpu\gpu_process_host.cc:1447] The GPU process has crashed 6 time(s)
+[1216/172141.979:FATAL:content\browser\gpu\gpu_data_manager_impl_private.cc:418] GPU process isn't usable. Goodbye.

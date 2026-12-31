@@ -1,0 +1,98 @@
+# ==============================================================================
+# IASSW AIETS - Root Security & Routing Configuration (.htaccess)
+# Production-Hardened Security Architecture for Laravel 12
+# ==============================================================================
+
+# 1. Disable Directory Listing & Server Information
+<IfModule mod_autoindex.c>
+    Options -Indexes
+</IfModule>
+ServerSignature Off
+
+# 2. Prevent Direct Access to Sensitive Files, Backups & Credentials
+<FilesMatch "(^\.|\.(env|git|svn|composer\.json|composer\.lock|package\.json|package-lock\.json|artisan|phpunit\.xml|sql|sqlite|db|ini|log|sh|bash|bak|old|backup|dist|yml|yaml|md|swp))$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order deny,allow
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# 3. HTTP Security Headers (Defense-in-Depth)
+<IfModule mod_headers.c>
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+    Header unset X-Powered-By
+    Header always unset X-Powered-By
+    Header unset Server
+    Header always unset Server
+</IfModule>
+
+# 4. Safe Forwarding, Canonical Routing & Attack Shield
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Prevent mod_dir from issuing 301 trailing-slash redirects on physical directories that are also public routes (such as /resources)
+    <IfModule mod_dir.c>
+        DirectorySlash Off
+    </IfModule>
+
+    # A. Block Known Automated Exploit Scanners & Malicious User-Agents
+    RewriteCond %{HTTP_USER_AGENT} (sqlmap|nikto|wpscan|acunetix|havij|nessus|openvas|dirbuster|nmap|morfeus|masscan|zgrab) [NC]
+    RewriteRule .* - [F,L]
+
+    # B. Block Direct Probes for Common CMS/Server Vulnerabilities
+    RewriteRule ^(wp-config\.php|xmlrpc\.php|wp-login\.php|phpmyadmin|adminer|pma|eval-stdin\.php|shell\.php) - [F,L,NC]
+
+    # C. Block Malicious Query String Exploits (SQLi, RCE, Path Traversal, XSS)
+    RewriteCond %{QUERY_STRING} (eval\(|base64_decode|base64_encode|gzinflate|passthru|shell_exec|system\(|proc_open) [NC,OR]
+    RewriteCond %{QUERY_STRING} (union.*select|insert.*into|load_file|into.*outfile|into.*dumpfile|information_schema|benchmark\(|waitfor.*delay) [NC,OR]
+    RewriteCond %{QUERY_STRING} (<script|javascript:|vbscript:|onload=|onerror=|document\.cookie) [NC,OR]
+    RewriteCond %{QUERY_STRING} (boot\.ini|etc/passwd|win\.ini) [NC,OR]
+    RewriteCond %{QUERY_STRING} (\.\./|\.\.\\) [NC]
+    RewriteRule .* - [F,L]
+
+    # D. Block Bad Request Methods
+    RewriteCond %{REQUEST_METHOD} ^(TRACE|TRACK) [NC]
+    RewriteRule .* - [F,L]
+
+    # 1. Canonical: Normalize multiple consecutive slashes (e.g. //news-events -> /news-events)
+    RewriteCond %{THE_REQUEST} //
+    RewriteRule ^(.*)$ /$1 [R=301,L]
+
+    # 2. Canonical: Redirect /public or /public/ to /
+    RewriteCond %{THE_REQUEST} \s/+public/?(?:\s|\?) [NC]
+    RewriteRule ^ / [R=301,L]
+
+    # 3. Canonical: Strip /public/ from browser address bar for all routes
+    RewriteCond %{THE_REQUEST} \s/+public/([^\s?]+?)/?(?:\s|\?) [NC]
+    RewriteRule ^ /%1 [R=301,L]
+
+    # 4. Canonical: Clean trailing slashes on all page routes (e.g. /about/ -> /about)
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{THE_REQUEST} \s/+([^\s?]+?)/+[?\s]
+    RewriteRule ^ /%1 [R=301,L]
+
+    # 5. Block Access to Internal Application Folders (Exclude 'resources' and public '/storage/*' symlink; block internal subfolders instead)
+    RewriteRule ^(app|bootstrap|config|database|routes|tests|vendor|scratch)/ - [F,L,NC]
+    RewriteRule ^storage/?$ - [F,L,NC]
+    RewriteRule ^storage/(app|framework|logs)(/.*)?$ - [F,L,NC]
+    RewriteRule ^resources/(views|css|js|lang)/ - [F,L,NC]
+
+    # 6. Canonical: Explicitly redirect trailing slash for /resources/ to clean /resources
+    RewriteRule ^resources/$ /resources [R=301,L]
+
+    # 7. Explicitly Route /resources and /resources/* Directly to public/index.php
+    RewriteRule ^resources(/.*)?$ public/index.php [L,QSA]
+
+    # 8. Forward All Other Public Requests to public/ Directory
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L,QSA]
+</IfModule>

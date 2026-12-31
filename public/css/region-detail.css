@@ -1,0 +1,826 @@
+/* ============================================================
+   IASSW Region Sub-menu Detail Pages — Modern Card & Image UI
+   ============================================================ */
+.region-detail {
+    color: #1e293b;
+    background: #f8fafc;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.region-detail *,
+.region-detail *::before,
+.region-detail *::after {
+    box-sizing: border-box;
+}
+
+.rd-container {
+    width: min(1200px, calc(100% - 40px));
+    margin-inline: auto;
+}
+
+/* ---------- Hero Banner ---------- */
+.rd-hero {
+    position: relative;
+    overflow: hidden;
+    background: #0f2552;
+    color: #ffffff;
+    padding: 64px 0 68px;
+}
+
+.rd-hero-bg {
+    position: absolute;
+    inset: 0;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    transform: scale(1.02);
+    filter: saturate(1.08);
+    pointer-events: none;
+}
+
+.rd-hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(108deg, rgba(10, 29, 68, 0.94) 0%, rgba(12, 76, 129, 0.86) 58%, rgba(12, 76, 129, 0.68) 100%);
+    pointer-events: none;
+}
+
+.rd-hero-dots {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+    background-size: 22px 22px;
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+.rd-hero-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(240px, 310px);
+    gap: 36px;
+    align-items: center;
+}
+
+.rd-hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.rd-hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 13px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #e0f2fe;
+    backdrop-filter: blur(6px);
+}
+
+.rd-hero-pill--gold {
+    background: rgba(224, 159, 31, 0.22);
+    border-color: rgba(253, 224, 71, 0.45);
+    color: #fef08a;
+}
+
+.rd-hero-title {
+    margin: 0 0 12px;
+    font-size: clamp(2.05rem, 3.8vw, 3.05rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    color: #ffffff;
+}
+
+.rd-hero-subtitle {
+    margin: 0 0 24px;
+    max-width: 660px;
+    font-size: 1.08rem;
+    line-height: 1.6;
+    color: rgba(241, 245, 249, 0.94);
+    font-weight: 400;
+}
+
+.rd-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.rd-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 9px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.18s ease;
+    cursor: pointer;
+    border: 1px solid transparent;
+    white-space: nowrap;
+}
+
+.rd-btn--gold {
+    background: #e5a91a;
+    color: #0e2240;
+    box-shadow: 0 6px 18px rgba(229, 169, 26, 0.30);
+}
+
+.rd-btn--gold:hover {
+    background: #f3b92a;
+    color: #0e2240;
+    transform: translateY(-1px);
+}
+
+.rd-btn--glass {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.36);
+    color: #ffffff;
+    backdrop-filter: blur(6px);
+}
+
+.rd-btn--glass:hover {
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.rd-btn--primary {
+    background: #0c4c81;
+    color: #ffffff;
+}
+
+.rd-btn--primary:hover {
+    background: #093b66;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.rd-btn--outline {
+    background: #ffffff;
+    border-color: #cbd5e1;
+    color: #0c4c81;
+}
+
+.rd-btn--outline:hover {
+    background: #f0f7ff;
+    border-color: #0c4c81;
+    color: #0c4c81;
+}
+
+/* Floating Logo Showcase Card in Hero */
+.rd-hero-logo-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 24px 22px 18px;
+    box-shadow: 0 20px 44px rgba(2, 12, 34, 0.32);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    text-align: center;
+}
+
+.rd-hero-logo-wrap {
+    height: 128px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+}
+
+.rd-hero-logo-wrap img {
+    max-width: 100%;
+    max-height: 128px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+.rd-hero-logo-caption {
+    padding-top: 10px;
+    border-top: 1px solid #e2e8f0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #0c4c81;
+}
+
+/* ---------- Overlapping Quick Facts Strip ---------- */
+.rd-facts-wrap {
+    position: relative;
+    z-index: 3;
+    margin-top: -34px;
+    margin-bottom: 10px;
+}
+
+.rd-facts-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.rd-fact-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 13px;
+    padding: 16px 18px;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.07);
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.rd-fact-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: #e0f2fe;
+    color: #0369a1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.rd-fact-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #64748b;
+    margin-bottom: 2px;
+}
+
+.rd-fact-val {
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: #0e2240;
+    line-height: 1.25;
+}
+
+/* ---------- Main 2-Column Layout ---------- */
+.rd-main {
+    padding: 36px 0 72px;
+}
+
+.rd-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.62fr) minmax(300px, 0.98fr);
+    gap: 28px;
+    align-items: start;
+}
+
+.rd-col-left,
+.rd-col-right {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+}
+
+.rd-col-right {
+    position: sticky;
+    top: 96px;
+}
+
+/* ---------- Standard Content Card ---------- */
+.rd-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 30px 32px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.045);
+}
+
+.rd-card--tint {
+    background: linear-gradient(135deg, #f0f7ff 0%, #e6f2fc 100%);
+    border-color: #bfdbfe;
+}
+
+.rd-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 13px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #0c4c81;
+    background: #e0f2fe;
+    margin-bottom: 12px;
+}
+
+.rd-pill--white {
+    background: #ffffff;
+    border: 1px solid #bae6fd;
+}
+
+.rd-card-title {
+    margin: 0 0 14px;
+    font-size: clamp(1.32rem, 2vw, 1.62rem);
+    font-weight: 800;
+    line-height: 1.25;
+    color: #0e2240;
+    letter-spacing: -0.015em;
+}
+
+.rd-lead {
+    margin: 0 0 14px;
+    font-size: 0.99rem;
+    line-height: 1.78;
+    color: #334155;
+}
+
+.rd-lead:last-child {
+    margin-bottom: 0;
+}
+
+.rd-note-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+    padding: 12px 15px;
+    border-radius: 10px;
+    background: #fefce8;
+    border: 1px solid #fde68a;
+    color: #854d0e;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+/* Regional Visual Cover Banner inside About Card */
+.rd-visual-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.045);
+}
+
+.rd-visual-media {
+    position: relative;
+    height: 255px;
+    overflow: hidden;
+    background: #0f2552;
+}
+
+.rd-visual-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.rd-visual-card:hover .rd-visual-media img {
+    transform: scale(1.03);
+}
+
+.rd-visual-overlay {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 18px 22px;
+    background: linear-gradient(180deg, transparent 0%, rgba(10, 29, 68, 0.88) 100%);
+    color: #ffffff;
+}
+
+.rd-visual-overlay strong {
+    display: block;
+    font-size: 1.04rem;
+    font-weight: 800;
+    margin-bottom: 2px;
+}
+
+.rd-visual-overlay span {
+    font-size: 0.84rem;
+    color: rgba(241, 245, 249, 0.9);
+}
+
+/* Extra Gallery Strip (e.g. NACASSW speaking photo & map logo) */
+.rd-gallery-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.rd-gallery-item {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+}
+
+.rd-gallery-item img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+}
+
+.rd-gallery-item--contain img {
+    object-fit: contain;
+    background: #ffffff;
+    padding: 16px;
+}
+
+.rd-gallery-cap {
+    padding: 10px 14px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #475569;
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* Sub-grid Cards (Mission / Values / Priorities / Stats) */
+.rd-subgrid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.rd-subgrid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.rd-mini-card {
+    background: #f8fbff;
+    border: 1px solid #dbeafe;
+    border-radius: 12px;
+    padding: 20px;
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.rd-mini-card:hover {
+    transform: translateY(-2px);
+    border-color: #93c5fd;
+    box-shadow: 0 8px 20px rgba(12, 76, 129, 0.08);
+}
+
+.rd-mini-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    background: #0c4c81;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+}
+
+.rd-mini-card h3 {
+    margin: 0 0 6px;
+    font-size: 1rem;
+    font-weight: 800;
+    color: #0e2240;
+}
+
+.rd-mini-card p {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.58;
+    color: #475569;
+}
+
+.rd-stat-num {
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: #0c4c81;
+    line-height: 1.1;
+    margin-bottom: 4px;
+}
+
+/* Official Statement List Box */
+.rd-statement-box {
+    background: #ffffff;
+    border-left: 4px solid #e5a91a;
+    border-radius: 10px;
+    padding: 20px 22px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+.rd-statement-list {
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.rd-statement-list li {
+    position: relative;
+    padding: 12px 14px 12px 40px;
+    border-radius: 8px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-size: 0.91rem;
+    line-height: 1.6;
+    color: #334155;
+}
+
+.rd-statement-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 13px;
+    top: 12px;
+    width: 19px;
+    height: 19px;
+    border-radius: 999px;
+    background: #0c4c81;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Spanish Details Toggle */
+.rd-es-details {
+    margin-top: 20px;
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #f8fbff;
+}
+
+.rd-es-details summary {
+    cursor: pointer;
+    padding: 13px 18px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #0c4c81;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.rd-es-details summary::after {
+    content: '+';
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.rd-es-details[open] summary::after {
+    content: '−';
+}
+
+.rd-es-body {
+    padding: 0 18px 18px;
+    font-size: 0.93rem;
+    line-height: 1.7;
+    color: #334155;
+}
+
+.rd-es-body h3 {
+    margin: 6px 0 8px;
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: #0369a1;
+}
+
+/* ---------- Sidebar: Regional President Spotlight ---------- */
+.rd-pres-card {
+    background: linear-gradient(160deg, #0b2350 0%, #0c4c81 100%);
+    color: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 16px 38px rgba(11, 35, 80, 0.24);
+}
+
+.rd-pres-media {
+    position: relative;
+    height: 290px;
+    background: #102a5c;
+    overflow: hidden;
+}
+
+.rd-pres-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    display: block;
+}
+
+.rd-pres-media::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 70px;
+    background: linear-gradient(180deg, transparent 0%, rgba(11, 35, 80, 0.95) 100%);
+}
+
+.rd-pres-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 2;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(229, 169, 26, 0.95);
+    color: #0e2240;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+.rd-pres-body {
+    padding: 20px 24px 24px;
+}
+
+.rd-pres-name {
+    margin: 0 0 6px;
+    font-size: 1.32rem;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.25;
+}
+
+.rd-pres-role {
+    margin: 0 0 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #bae6fd;
+    line-height: 1.45;
+}
+
+.rd-pres-affil {
+    margin: 0;
+    font-size: 0.87rem;
+    line-height: 1.55;
+    color: rgba(241, 245, 249, 0.92);
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.rd-pres-bio {
+    margin: 12px 0 0;
+    font-size: 0.86rem;
+    line-height: 1.6;
+    color: rgba(226, 232, 240, 0.92);
+}
+
+/* ---------- Sidebar: Quick Actions Card ---------- */
+.rd-side-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 22px 24px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.045);
+}
+
+.rd-side-title {
+    margin: 0 0 14px;
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: #0e2240;
+}
+
+.rd-side-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* ---------- Sidebar: Other Regions List with Real Logos ---------- */
+.rd-other-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.rd-other-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 13px;
+    border-radius: 11px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    text-decoration: none;
+    transition: all 0.16s ease;
+}
+
+.rd-other-item:hover {
+    background: #eff6ff;
+    border-color: #93c5fd;
+    transform: translateX(3px);
+}
+
+.rd-other-logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 9px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.rd-other-logo img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.rd-other-meta {
+    min-width: 0;
+    flex: 1;
+}
+
+.rd-other-name {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #0e2240;
+    line-height: 1.25;
+}
+
+.rd-other-sub {
+    display: block;
+    font-size: 0.77rem;
+    color: #64748b;
+    line-height: 1.3;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.rd-other-arrow {
+    color: #0c4c81;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+    .rd-layout {
+        grid-template-columns: 1fr;
+    }
+    .rd-col-right {
+        position: static;
+    }
+    .rd-facts-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .rd-hero-grid {
+        grid-template-columns: 1fr;
+    }
+    .rd-hero-logo-card {
+        max-width: 300px;
+    }
+}
+
+@media (max-width: 680px) {
+    .rd-container {
+        width: calc(100% - 28px);
+    }
+    .rd-hero {
+        padding: 48px 0 64px;
+    }
+    .rd-card {
+        padding: 22px 18px;
+    }
+    .rd-subgrid-2,
+    .rd-subgrid-3,
+    .rd-gallery-2,
+    .rd-facts-grid {
+        grid-template-columns: 1fr;
+    }
+    .rd-visual-media {
+        height: 205px;
+    }
+    .rd-pres-media {
+        height: 260px;
+    }
+}

@@ -17,7 +17,9 @@ return new class extends Migration
             $table->integer('arm_user_id');
             $table->string('arm_logged_in_ip', 255);
             $table->dateTime('arm_logged_in_date');
-            $table->dateTime('arm_logout_date');
+            // Legacy MySQL uses the zero date for sessions that have not logged out.
+            // SqlDumpReader normalizes that invalid date to null.
+            $table->dateTime('arm_logout_date')->nullable();
             $table->time('arm_login_duration');
             $table->string('arm_history_browser', 255);
             $table->string('arm_history_session', 255);

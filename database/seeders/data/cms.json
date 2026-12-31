@@ -1,0 +1,703 @@
+{
+    "history": [
+        {
+            "date": "1928",
+            "title": "First International Conference",
+            "text": "Tracing roots to Paris in 1928, establishing the international committee for schools of social work.",
+            "image": "history-1.svg"
+        },
+        {
+            "date": "Post-WWII",
+            "title": "Reconstitution & UN Status",
+            "text": "Reconstituted to rebuild welfare systems globally and achieve official consultative status with the UN.",
+            "image": "history-2.svg"
+        },
+        {
+            "date": "Present Day",
+            "title": "Global Accreditation & Standards",
+            "text": "Uniting hundreds of university schools worldwide with robust global educational standards and ethics.",
+            "image": "history-3.svg"
+        }
+    ],
+    "president": [
+        {
+            "name": "Prof. Antoinette Lombard",
+            "term": "Current President (2024 – 2028)",
+            "country": "President, 2024–2028 • University of Pretoria, South Africa",
+            "tag": "Current President",
+            "text": "Professor of Social Work at the University of Pretoria, South Africa. Also affiliated with ASSWA, ASASWEI, and ICSD. Under her leadership, IASSW continues its mission of global academic excellence and social development, championing decolonial curriculum reform, eco-social justice, and sustainable community empowerment.",
+            "image": "president.svg",
+            "is_current": "1",
+            "qualifications": "PhD, MA, BSocSc (Social Work)",
+            "languages": "English, Afrikaans",
+            "research": "Developmental and environmental social work, disaster risk management, child participation, and international social work",
+            "resource_url": "/resources"
+        },
+        {
+            "name": "Dr. Alice Salomon",
+            "term": "President (1928/29 – 1946)",
+            "country": "Germany / USA",
+            "tag": "Founding President",
+            "text": "Founding president; convened organizing meeting in Berlin in 1929. Exiled due to her heritage and pacifist advocacy.",
+            "image": "president-1.svg",
+            "is_current": "",
+            "qualifications": "",
+            "languages": "",
+            "research": "",
+            "resource_url": "/resources"
+        },
+        {
+            "name": "Dr. René Sand",
+            "term": "President (1946 – 1953)",
+            "country": "Belgium",
+            "tag": "UN Reconstitution",
+            "text": "Led post-WWII reorganization and the first full postwar conference in Paris in 1950; secured official UN ECOSOC consultative status.",
+            "image": "president-2.svg",
+            "is_current": "",
+            "qualifications": "",
+            "languages": "",
+            "research": "",
+            "resource_url": "/resources"
+        },
+        {
+            "name": "Jan Floris de Jongh",
+            "term": "President (1954 – 1961)",
+            "country": "Netherlands",
+            "tag": "",
+            "text": "Guided international expansion and standardisation of social work training across Europe and beyond.",
+            "image": "president-3.svg",
+            "is_current": "",
+            "qualifications": "",
+            "languages": "",
+            "research": "",
+            "resource_url": "/resources"
+        },
+        {
+            "name": "Dame Eileen Younghusband",
+            "term": "President (1961 – 1968)",
+            "country": "United Kingdom",
+            "tag": "Educational Standards",
+            "text": "Pioneered social work education frameworks during a period where member schools spanned 46 countries worldwide.",
+            "image": "president-1.svg",
+            "is_current": "",
+            "qualifications": "",
+            "languages": "",
+            "research": "",
+            "resource_url": "/resources"
+        },
+        {
+            "name": "Dr. Herman D. Stein",
+            "term": "President (1968 – 1976)",
+            "country": "USA",
+            "tag": "",
+            "text": "Oversaw major international educational projects, including large-scale family planning curricula across 20+ countries.",
+            "image": "president-2.svg",
+            "is_current": "",
+            "qualifications": "",
+            "languages": "",
+            "research": "",
+            "resource_url": "/resources"
+        },
+        {
+            "name": "Robin Huws Jones",
+            "term": "President (1976 – 1980)",
+            "country": "United Kingdom",
+            "tag": "",
+            "text": "Guided international expansion and standardisation of social work training across Europe and beyond.",
+            "image": "president-3.svg",
+            "is_current": "",
+            "qualifications": "",
+            "languages": "",
+            "research": "",
+            "resource_url": "/resources"
+        },
+        {
+            "name": "Heinrich Schiller",
+            "term": "President (1980 – 1988)",
+            "country": "Germany",
+            "tag": "",
+            "text": "Pioneered social work education frameworks during a period where member schools spanned 46 countries worldwide.",
+            "image": "president-1.svg",
+            "is_current": "",
+            "qualifications": "",
+            "languages": "",
+            "research": "",
+            "resource_url": "/resources"
+        },
+        {
+            "name": "Dr. Ralph Garber",
+            "term": "President (1988 – 1996)",
+            "country": "Canada",
+            "tag": "",
+            "text": "Steered the organization through post-Cold War transitions, supporting new member schools in Eastern Europe and Russia.",
+            "image": "president-2.svg",
+            "is_current": "",
+            "qualifications": "",
+            "languages": "",
+            "research": "",
+            "resource_url": "/resources"
+        },
+        {
+            "name": "Prof. Lena Dominelli",
+            "term": "President (1996 – 2004)",
+            "country": "United Kingdom",
+            "tag": "",
+            "text": "Championed anti-oppressive practice, human rights pedagogy, climate justice, and disaster intervention standards.",
+            "image": "president-3.svg",
+            "is_current": "",
+            "qualifications": "",
+            "languages": "",
+            "research": "",
+            "resource_url": "/resources"
+        },
+        {
+            "name": "Prof. Abye Tasse",
+            "term": "President (2004 – 2008)",
+            "country": "Ethiopia / France",
+            "tag": "",
+            "text": "Championed social work education development across the African continent and strengthened regional partnerships.",
+            "image": "president-1.svg",
+            "is_current": "",
+            "qualifications": "",
+            "languages": "",
+            "research": "",
+            "resource_url": "/resources"
+        },
+        {
+            "name": "Prof. Angelina Yuen",
+            "term": "President (2008 – 2012)",
+            "country": "Hong Kong",
+            "tag": "",
+            "text": "Co-architect of the 2012 Global Agenda for Social Work and Social Development alongside IFSW and ICSW.",
+            "image": "president-2.svg",
+            "is_current": "",
+            "qualifications": "",
+            "languages": "",
+            "research": "",
+            "resource_url": "/resources"
+        },
+        {
+            "name": "Prof. Vimla Nadkarni",
+            "term": "President (2012 – 2016)",
+            "country": "India",
+            "tag": "",
+            "text": "Led the adoption of the revised Global Definition of Social Work in July 2014 and expanded Asian regional engagement.",
+            "image": "president-3.svg",
+            "is_current": "",
+            "qualifications": "",
+            "languages": "",
+            "research": "",
+            "resource_url": "/resources"
+        },
+        {
+            "name": "Prof. Annamaria Campanini",
+            "term": "President (2016 – 2024)",
+            "country": "Italy",
+            "tag": "Immediate Past President",
+            "text": "Guided global digital transformation, education e-learning programs, and pandemic resilience.",
+            "image": "president-1.svg",
+            "is_current": "",
+            "qualifications": "",
+            "languages": "",
+            "research": "",
+            "resource_url": "/resources"
+        },
+        {
+            "name": "Dr. Katherine A. Kendall",
+            "term": "Honorary (1978 – 2010)",
+            "country": "USA",
+            "tag": "Honorary Life President",
+            "text": "Legendary leader honored for lifelong contributions to international social work education (namesake of the Katherine Kendall Award).",
+            "image": "president-round.svg",
+            "is_current": "",
+            "qualifications": "",
+            "languages": "",
+            "research": "",
+            "resource_url": "/resources"
+        }
+    ],
+    "governance": [
+        {
+            "tag": "Supreme Body",
+            "title": "General Assembly",
+            "text": "Comprises all members, meeting during World Conferences to vote on policies and elect officers.",
+            "color": "var(--blue)"
+        },
+        {
+            "tag": "Policy & Oversight",
+            "title": "Board of Directors",
+            "text": "Governs the association between assemblies, featuring regional representatives from all 5 global zones.",
+            "color": "var(--blue)"
+        },
+        {
+            "tag": "Executive Officers",
+            "title": "Executive Committee",
+            "text": "Includes President, Vice-President, Treasurer, and Secretary managing operational execution.",
+            "color": "var(--blue)"
+        }
+    ],
+    "benefit": [
+        {
+            "num": "1",
+            "title": "Governance & Participation",
+            "text": "Participate directly in IASSW governance through international elections, boards and committees.",
+            "link": "Governance Representation"
+        },
+        {
+            "num": "2",
+            "title": "Reduced Congress Fees",
+            "text": "Receive significant fee discounts for IASSW world conferences and regional seminars.",
+            "link": "Up to 20% Congress Savings"
+        },
+        {
+            "num": "3",
+            "title": "Projects & Funds",
+            "text": "Eligibility to apply for competitive IASSW small grants and research project funding.",
+            "link": "Grants up to $10,000 USD"
+        },
+        {
+            "num": "4",
+            "title": "Worldwide Network",
+            "text": "Connect with social work educators across 100+ nations through regional and thematic networks.",
+            "link": "10 Global Special Interest Groups"
+        },
+        {
+            "num": "5",
+            "title": "UN Participation",
+            "text": "Share in institutional representation and consultative advocacy at the United Nations.",
+            "link": "ECOSOC & UNGSW Advocacy"
+        },
+        {
+            "num": "6",
+            "title": "Publications & Resources",
+            "text": "Access the IASSW newsletter, global standards and the international resource registry.",
+            "link": "Full Access to Journals & Docs"
+        }
+    ],
+    "category": [
+        {
+            "tag": "Institutional",
+            "title": "School Membership",
+            "text": "For university schools, departments, colleges and tertiary institutions delivering social work education.",
+            "tier": "Institutional Voting Rights"
+        },
+        {
+            "tag": "Educator / Practitioner",
+            "title": "Individual Membership",
+            "text": "For individual social work educators, researchers and practitioners seeking global engagement.",
+            "tier": "Annual Voting Rights"
+        },
+        {
+            "tag": "Lifetime Fellowship",
+            "title": "Individual Life Membership",
+            "text": "A one-time lifetime membership with permanent access to all individual member benefits.",
+            "tier": "Lifetime Benefits"
+        },
+        {
+            "tag": "Educator / Practitioner",
+            "title": "Affiliate Membership",
+            "text": "For non-governmental organisations, associations and agencies supporting social work education.",
+            "tier": "Affiliate Access"
+        },
+        {
+            "tag": "Emerging Scholars",
+            "title": "Student Membership",
+            "text": "For undergraduate, graduate and doctoral students of social work and related disciplines.",
+            "tier": "Student Rate Eligible"
+        }
+    ],
+    "member_award": [
+        {
+            "tag": "Kendall Awardee",
+            "name": "Prof. Mariko Tanaka, Ph.D.",
+            "affil": "Waseda University, Tokyo • Asia & Pacific Region",
+            "note": "IASSW Member since 2004",
+            "link": "Read Citation →",
+            "image": "member-1.svg"
+        },
+        {
+            "tag": "Project Lead",
+            "name": "Dr. Kwame Mensah",
+            "affil": "University of Ghana • Sub-Saharan Africa",
+            "note": "Funded Project Grantee",
+            "link": "View Project →",
+            "image": "member-2.svg"
+        },
+        {
+            "tag": "Kendall Awardee",
+            "name": "Prof. Elena Rostova",
+            "affil": "University of Helsinki • Europe",
+            "note": "UN Team Member",
+            "link": "Read Briefing →",
+            "image": "member-3.svg"
+        }
+    ],
+    "faq": [
+        {
+            "q": "How can I pay for a membership?",
+            "a": "We provide multiple secure payment pathways: Credit / Debit Card via our secure payment gateway (Visa, MasterCard, American Express); Institutional Bank Wire / SWIFT for direct electronic fund transfer; and a Formal University Invoice with tax registration numbers and procurement references on request."
+        },
+        {
+            "q": "What should I do if I receive an error while signing up?",
+            "a": "Refresh the page and try again. If the error continues, contact the Secretariat with a screenshot and your institution name."
+        },
+        {
+            "q": "What if I don't have an Invoice Number?",
+            "a": "Invoice numbers are generated after you submit your application. You can request a stamped invoice from the Secretariat at any time."
+        },
+        {
+            "q": "How do the World Bank GDP-based fee tiers work?",
+            "a": "Fees follow World Bank Country GDP tiers so that members in lower-income countries pay proportionally less."
+        },
+        {
+            "q": "How can I get help with institutional membership registration?",
+            "a": "Email invoicing@iassw-aiets.org with your institution details and a Secretariat officer will guide you."
+        }
+    ],
+    "region": [
+        {
+            "code": "REGION 01",
+            "abbr": "ASSWA",
+            "title": "Africa — ASSWA",
+            "subtitle": "Association of Schools of Social Work in Africa",
+            "text": "Strengthening indigenous social work education, capacity building, and south-south collaboration across African universities and training centres.",
+            "link": "Explore Africa",
+            "image": "region-1.svg"
+        },
+        {
+            "code": "REGION 02",
+            "abbr": "APASWE",
+            "title": "Asia-Pacific — APASWE",
+            "subtitle": "Asian & Pacific Association for Social Work Education",
+            "text": "Advancing social work education, cross-national research, disaster preparedness, and human rights advocacy across Asia and the Pacific Rim.",
+            "link": "Explore Asia-Pacific",
+            "image": "region-2.svg"
+        },
+        {
+            "code": "REGION 03",
+            "abbr": "EASSW",
+            "title": "Europe — EASSW",
+            "subtitle": "European Association of Schools of Social Work",
+            "text": "Fostering educational mobility, European-wide qualification frameworks, and joint pedagogical research across over 30 countries.",
+            "link": "Explore Europe",
+            "image": "region-3.svg"
+        },
+        {
+            "code": "REGION 04",
+            "abbr": "ALAEITS",
+            "title": "Latin America — ALAEITS",
+            "subtitle": "Latin American Association for Education & Research in Social Work",
+            "text": "Strengthening critical social work perspectives, regional integration, human rights protection, and indigenous community methodologies.",
+            "link": "Explore Latin America",
+            "image": "region-4.svg"
+        },
+        {
+            "code": "REGION 05",
+            "abbr": "NACASSW",
+            "title": "North America — NACASSW",
+            "subtitle": "North American & Caribbean Association of Schools of Social Work",
+            "text": "Promoting institutional accreditation alignment, antiracist pedagogy, and scholarly exchange across the United States, Canada, and the Caribbean.",
+            "link": "Explore North America",
+            "image": "region-5.svg"
+        }
+    ],
+    "region_pillar": [
+        {
+            "title": "Education & Capacity",
+            "text": "Enhancing curriculum development and training educators through pedagogical workshops and faculty exchanges."
+        },
+        {
+            "title": "Research & Knowledge",
+            "text": "Coordinating cross-regional research initiatives, publishing peer-reviewed insights, and documenting best practices."
+        },
+        {
+            "title": "Regional Collaboration",
+            "text": "Connecting institutions across borders through biennial congresses, student fellowships, and collaborative grants."
+        },
+        {
+            "title": "Social Justice Advocacy",
+            "text": "Advancing global human rights, environmental justice, and anti-oppressive social work policy before UN agencies."
+        }
+    ],
+    "regional_news": [
+        {
+            "tag": "AFRICA",
+            "date": "October 14, 2026",
+            "title": "ASSWA Announces Biennial Pan-African Curriculum Harmonisation Workshop",
+            "text": "Deans and educators from 18 nations convened in Nairobi to establish unified regional standards for clinical field placement.",
+            "image": "regional-news-1.svg"
+        },
+        {
+            "tag": "EUROPE",
+            "date": "November 28, 2026",
+            "title": "EASSW Releases Policy Guidance on Climate Migration Pedagogies",
+            "text": "New academic guidelines provide European universities with integrated frameworks for preparing social workers in environmental resettlement contexts.",
+            "image": "regional-news-2.svg"
+        },
+        {
+            "tag": "ASIA-PACIFIC",
+            "date": "September 12, 2026",
+            "title": "APASWE Concludes Joint International Research Consortium in Manila",
+            "text": "Over 240 delegates participated in multi-country panel discussions focusing on post-disaster community resiliency and indigenous knowledge.",
+            "image": "regional-news-3.svg"
+        }
+    ],
+    "news": [
+        {
+            "category": "Announcements",
+            "date": "October 4, 2026",
+            "byline": "Curriculum Board • 4 min read",
+            "title": "Revised Global Standards for Social Work Education and Training Adopted",
+            "text": "Following international regional consultations across five continents, the IASSW General Assembly has ratified the updated framework prioritizing indigenous pedagogies...",
+            "image": "news-1.svg"
+        },
+        {
+            "category": "Global Advocacy",
+            "date": "September 28, 2026",
+            "byline": "UN Representative Team • 3 min read",
+            "title": "IASSW Delegation Delivers Joint Statement at UN Human Rights Council",
+            "text": "Representing over 500 accredited universities, the IASSW UN team urged member states to enshrine community-led climate resilience into national welfare...",
+            "image": "news-2.svg"
+        },
+        {
+            "category": "Research",
+            "date": "September 15, 2026",
+            "byline": "Research Committee • Deadline: Dec 1",
+            "title": "Call for Applications: 2027 IASSW International Small Grants Scheme",
+            "text": "Funding opportunities up to $10,000 USD are now open for cross-regional collaborative projects focused on innovative teaching modules and South-South research...",
+            "image": "news-3.svg"
+        }
+    ],
+    "press": [
+        {
+            "source": "The Guardian Global Dev",
+            "date": "Sept 18, 2026",
+            "title": "“Why Social Work Education is the Missing Pillar in Climate Adaptation Pledges”",
+            "text": "Feature analysis citing IASSW's global survey across 42 countries on the urgent training requirements for frontline community workers addressing disaster displacement."
+        },
+        {
+            "source": "Times Higher Education",
+            "date": "August 27, 2026",
+            "title": "“Decolonizing the Human Services Academy: Lessons from Global Networks”",
+            "text": "Extensive coverage of the collaborative pedagogical framework ratified during the IASSW pan-African curriculum symposium."
+        },
+        {
+            "source": "UN News Geneva",
+            "date": "July 14, 2026",
+            "title": "“Civil Society & Social Work Schools Join ECOSOC Special Session on Youth Inclusion”",
+            "text": "Highlighting joint conference resolutions and 46 scholarly papers from IASSW, IFSW, and international student delegates advocating for universal social protection floors."
+        }
+    ],
+    "event": [
+        {
+            "type": "Webinar",
+            "mode": "Online / Zoom",
+            "month": "Nov",
+            "day": "12",
+            "year": "2026",
+            "time": "13:00 - 15:30 UTC",
+            "series": "Webinar Series",
+            "title": "Ethical Implications of AI in Social Work Field Practicum",
+            "text": "Expert roundtable discussing human-in-the-loop safeguards, algorithmic bias in case allocation, and student training protocols.",
+            "note": "Free for Members"
+        },
+        {
+            "type": "Conference",
+            "mode": "In Person",
+            "month": "Dec",
+            "day": "05",
+            "year": "2026",
+            "time": "Nairobi, Kenya",
+            "series": "Regional Colloquium",
+            "title": "Pan-African Social Work Deans Leadership Forum",
+            "text": "Convening heads of university departments to strategize on South-South student fellowships and dual-degree accreditations.",
+            "note": "Hosted with ASSWA"
+        },
+        {
+            "type": "Seminar",
+            "mode": "Virtual Symposium",
+            "month": "Jan",
+            "day": "22",
+            "year": "2027",
+            "time": "11:00 UTC",
+            "series": "Research Symposium",
+            "title": "Global Qualitative Methods in War and Displacement Research",
+            "text": "Methodological insights from scholars working in active conflict zones and border asylum centres under UN protection charters.",
+            "note": "Certificate Provided"
+        }
+    ],
+    "research_area": [
+        {
+            "title": "Social Work Education",
+            "text": "Curriculum design, field practicum methodologies, accreditation frameworks, and pedagogical innovations adapted to regional contexts."
+        },
+        {
+            "title": "Research & Knowledge",
+            "text": "Comparative international methodologies, open-access scholarly journals, doctoral training symposia, and South-North academic dialogues."
+        },
+        {
+            "title": "International Collaboration",
+            "text": "Upholding universal rights charters, climate displacement research, indigenous welfare paradigms, and anti-oppressive practice rubrics."
+        },
+        {
+            "title": "Social Justice Advocacy",
+            "text": "Upholding universal rights charters, climate displacement research, indigenous welfare paradigms, and anti-oppressive practice rubrics."
+        }
+    ],
+    "project": [
+        {
+            "title": "Decolonizing Social Work Field Education (2022–2024)",
+            "text": "A collaborative international enquiry interrogating Eurocentric practicum models and formulating Indigenous-centred community field placements across partner universities.",
+            "image": "research-1.svg"
+        },
+        {
+            "title": "Creating Global Social Work Visionaries through PhotoVoice",
+            "text": "Empowering marginalised students and communities to document community assets and structural barriers using participatory visual photography and digital storytelling.",
+            "image": "research-2.svg"
+        },
+        {
+            "title": "Including the Voices of Refugees & Asylum Seekers in Curriculum",
+            "text": "Centering lived experiences of displaced persons through direct university course syllabi and field preparatory training modules for social work education.",
+            "image": "research-3.svg"
+        }
+    ],
+    "sig": [
+        {
+            "title": "Indigenous Knowledge Systems and Decolonial Social Work",
+            "text": "Explore Indigenous knowledge, decolonial approaches and culturally grounded social work education and practice.",
+            "image": "sig-1.svg"
+        },
+        {
+            "title": "Digital Transformation in Social Work",
+            "text": "Explore digital technologies, innovation, ethical practice and the changing role of technology in social work.",
+            "image": "sig-2.svg"
+        },
+        {
+            "title": "Climate Justice and Eco-Social Transformation",
+            "text": "Explore climate justice, environmental sustainability and the connections between ecological and social wellbeing.",
+            "image": "sig-3.svg"
+        },
+        {
+            "title": "Gender Equality, Women and Girls",
+            "text": "Explore gender equality, women's and girls' rights, inclusion and social justice.",
+            "image": "sig-4.svg"
+        },
+        {
+            "title": "Gender and Sexual Diversity",
+            "text": "Explore inclusion, dignity, rights and affirming social work approaches across gender and sexual diversity.",
+            "image": "sig-5.svg"
+        },
+        {
+            "title": "Social Innovation and Transformation in Social Work Practice, Education, and Welfare Governance",
+            "text": "Explore innovative approaches and transformative ideas in social work practice, education and welfare governance.",
+            "image": "sig-6.svg"
+        }
+    ],
+    "episode": [
+        {
+            "title": "Decolonizing Social Work Education",
+            "text": "Exploring the role of indigenous knowledge systems and decolonial approaches in shaping socially just education.",
+            "host": "Dr. Amina Mwangi",
+            "date": "July 15, 2026",
+            "topic": "Education",
+            "featured": "1"
+        },
+        {
+            "title": "Digital Transformation in Social Work",
+            "text": "How digital tools and innovation are reshaping social work practice, research and education.",
+            "host": "Prof. Miguel Santos",
+            "date": "July 1, 2026",
+            "topic": "Technology",
+            "featured": ""
+        },
+        {
+            "title": "Climate Justice and Eco-Social Transformation",
+            "text": "Addressing climate challenges through eco-social perspectives and collective action.",
+            "host": "Dr. Laila Rahman",
+            "date": "June 20, 2026",
+            "topic": "Environment",
+            "featured": ""
+        },
+        {
+            "title": "Migration, Displacement and Human Mobility",
+            "text": "Understanding the social work response to migration, displacement and human mobility.",
+            "host": "Dr. James Okafor",
+            "date": "June 5, 2026",
+            "topic": "Migration",
+            "featured": ""
+        },
+        {
+            "title": "Gender Equality, Women and Girls",
+            "text": "Empowering women and girls through education, leadership and inclusive policies.",
+            "host": "Dr. Sofia Petrovic",
+            "date": "May 25, 2026",
+            "topic": "Gender",
+            "featured": ""
+        }
+    ],
+    "resource": [
+        {
+            "type": "Research Report",
+            "title": "Global Trends in Social Work Education 2024",
+            "text": "A comprehensive review of global developments in social work education, highlighting key trends, challenges and opportunities.",
+            "meta": "2024 • Global • PDF • 3.4 MB",
+            "url": ""
+        },
+        {
+            "type": "Journal Article",
+            "title": "Social Work Education and Climate Justice",
+            "text": "Exploring the role of social work in addressing climate justice and human rights.",
+            "meta": "2024 • Global • PDF • 3.4 MB",
+            "url": ""
+        },
+        {
+            "type": "Working Paper",
+            "title": "Indigenous Perspectives on Social Work Practice",
+            "text": "A comprehensive review of global developments in social work education, highlighting key trends, challenges and opportunities.",
+            "meta": "2024 • Global • PDF • 3.4 MB",
+            "url": ""
+        },
+        {
+            "type": "Research Report",
+            "title": "Strengthening Field Education Globally",
+            "text": "Digital Transformation in Social Work Education",
+            "meta": "2024 • Global • PDF • 3.4 MB",
+            "url": ""
+        },
+        {
+            "type": "Conference Paper",
+            "title": "AI and Social Work Education: Emerging Possibilities",
+            "text": "Examining the potential and ethical considerations of AI in social work education.",
+            "meta": "2024 • Global • PDF • 3.4 MB",
+            "url": ""
+        },
+        {
+            "type": "Policy Paper",
+            "title": "Community-Led Social Work Education Models",
+            "text": "Learning from community-led approaches to social work education.",
+            "meta": "2024 • Global • PDF • 3.4 MB",
+            "url": ""
+        },
+        {
+            "type": "Webinar Recording",
+            "title": "Reimagining Social Work Education for a Just Future",
+            "text": "A webinar featuring global perspectives on the future of social work education.",
+            "meta": "2024 • Video • 45 mins",
+            "url": ""
+        },
+        {
+            "type": "Research Brief",
+            "title": "Mental Health and Wellbeing in Social Work Education",
+            "text": "Key findings and recommendations for strengthening mental health support.",
+            "meta": "2024 • PDF • 1.1 MB",
+            "url": ""
+        },
+        {
+            "type": "Case Study",
+            "title": "Social Work Education in Fragile Contexts",
+            "text": "Case studies and lessons learned from fragile and humanitarian settings.",
+            "meta": "2023 • Case Study • PDF • 2.0 MB",
+            "url": ""
+        }
+    ]
+}

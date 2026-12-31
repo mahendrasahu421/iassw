@@ -17,7 +17,8 @@ return new class extends Migration
             $table->string('queue_id', 50);
             $table->string('event_id', 100);
             $table->longText('event_payload');
-            $table->timestamp('timestamp')->useCurrent();
+            // The legacy dump contains zero timestamps, normalized to null by the reader.
+            $table->timestamp('timestamp')->nullable()->useCurrent();
 
             $table->index(['event_id'], 'event_id');
             $table->index(['queue_id'], 'queue_id');

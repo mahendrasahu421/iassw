@@ -1,0 +1,1292 @@
+{
+    "Afghanistan": {
+        "name": "Afghanistan",
+        "gdp": 586,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Albania": {
+        "name": "Albania",
+        "gdp": 4042,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Algeria": {
+        "name": "Algeria",
+        "gdp": 5523,
+        "tier": "b5k10k",
+        "tier_label": "$5,000 \u2013 $10,000"
+    },
+    "Andorra": {
+        "name": "Andorra",
+        "gdp": 41517,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Angola": {
+        "name": "Angola",
+        "gdp": 5318,
+        "tier": "b5k10k",
+        "tier_label": "$5,000 \u2013 $10,000"
+    },
+    "Anguilla": {
+        "name": "Anguilla",
+        "gdp": 18408,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Antigua and Barbuda": {
+        "name": "Antigua and Barbuda",
+        "gdp": 12480,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Argentina": {
+        "name": "Argentina",
+        "gdp": 10994,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Armenia": {
+        "name": "Armenia",
+        "gdp": 3270,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Aruba": {
+        "name": "Aruba",
+        "gdp": 24753,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Australia": {
+        "name": "Australia",
+        "gdp": 67039,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Austria": {
+        "name": "Austria",
+        "gdp": 49686,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Azerbaijan": {
+        "name": "Azerbaijan",
+        "gdp": 6813,
+        "tier": "b5k10k",
+        "tier_label": "$5,000 \u2013 $10,000"
+    },
+    "Bahamas": {
+        "name": "Bahamas",
+        "gdp": 22431,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Bahrain": {
+        "name": "Bahrain",
+        "gdp": 19512,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Bangladesh": {
+        "name": "Bangladesh",
+        "gdp": 706,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Barbados": {
+        "name": "Barbados",
+        "gdp": 15744,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Belarus": {
+        "name": "Belarus",
+        "gdp": 5768,
+        "tier": "b5k10k",
+        "tier_label": "$5,000 \u2013 $10,000"
+    },
+    "Belgium": {
+        "name": "Belgium",
+        "gdp": 47807,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Belize": {
+        "name": "Belize",
+        "gdp": 4636,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Benin": {
+        "name": "Benin",
+        "gdp": 802,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Bermuda": {
+        "name": "Bermuda",
+        "gdp": 91780,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Bhutan": {
+        "name": "Bhutan",
+        "gdp": 2336,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Bolivia": {
+        "name": "Bolivia",
+        "gdp": 2374,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Bosnia and Herzegovina": {
+        "name": "Bosnia and Herzegovina",
+        "gdp": 4807,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Botswana": {
+        "name": "Botswana",
+        "gdp": 8533,
+        "tier": "b5k10k",
+        "tier_label": "$5,000 \u2013 $10,000"
+    },
+    "Brazil": {
+        "name": "Brazil",
+        "gdp": 12594,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "British Virgin Islands": {
+        "name": "British Virgin Islands",
+        "gdp": 39015,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Brunei Darussalam": {
+        "name": "Brunei Darussalam",
+        "gdp": 40301,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Bulgaria": {
+        "name": "Bulgaria",
+        "gdp": 7187,
+        "tier": "b5k10k",
+        "tier_label": "$5,000 \u2013 $10,000"
+    },
+    "Burkina Faso": {
+        "name": "Burkina Faso",
+        "gdp": 595,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Burundi": {
+        "name": "Burundi",
+        "gdp": 273,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Cambodia": {
+        "name": "Cambodia",
+        "gdp": 897,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Cameroon": {
+        "name": "Cameroon",
+        "gdp": 1319,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Canada": {
+        "name": "Canada",
+        "gdp": 50565,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Cape Verde": {
+        "name": "Cape Verde",
+        "gdp": 3773,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Cayman Islands": {
+        "name": "Cayman Islands",
+        "gdp": 57610,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Central African Republic": {
+        "name": "Central African Republic",
+        "gdp": 489,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Chad": {
+        "name": "Chad",
+        "gdp": 907,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Chile": {
+        "name": "Chile",
+        "gdp": 14395,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "China": {
+        "name": "China",
+        "gdp": 5439,
+        "tier": "b5k10k",
+        "tier_label": "$5,000 \u2013 $10,000"
+    },
+    "China, Hong Kong SAR": {
+        "name": "China, Hong Kong SAR",
+        "gdp": 34161,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "China, Macau SAR": {
+        "name": "China, Macau SAR",
+        "gdp": 65551,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Chinese Taipei": {
+        "name": "Chinese Taipei",
+        "gdp": 11000,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Colombia": {
+        "name": "Colombia",
+        "gdp": 7100,
+        "tier": "b5k10k",
+        "tier_label": "$5,000 \u2013 $10,000"
+    },
+    "Comoros": {
+        "name": "Comoros",
+        "gdp": 809,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Congo": {
+        "name": "Congo",
+        "gdp": 3198,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Cook Islands": {
+        "name": "Cook Islands",
+        "gdp": 13478,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Costa Rica": {
+        "name": "Costa Rica",
+        "gdp": 8676,
+        "tier": "b5k10k",
+        "tier_label": "$5,000 \u2013 $10,000"
+    },
+    "Croatia": {
+        "name": "Croatia",
+        "gdp": 14217,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Cuba": {
+        "name": "Cuba",
+        "gdp": 6106,
+        "tier": "b5k10k",
+        "tier_label": "$5,000 \u2013 $10,000"
+    },
+    "Cyprus": {
+        "name": "Cyprus",
+        "gdp": 30523,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Czech Republic": {
+        "name": "Czech Republic",
+        "gdp": 20607,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "C\u00f4te d'Ivoire": {
+        "name": "C\u00f4te d'Ivoire",
+        "gdp": 1196,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Democratic People's Republic of Korea": {
+        "name": "Democratic People's Republic of Korea",
+        "gdp": 506,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Democratic Republic of the Congo": {
+        "name": "Democratic Republic of the Congo",
+        "gdp": 237,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Denmark": {
+        "name": "Denmark",
+        "gdp": 59581,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Djibouti": {
+        "name": "Djibouti",
+        "gdp": 1417,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Dominica": {
+        "name": "Dominica",
+        "gdp": 7322,
+        "tier": "b5k10k",
+        "tier_label": "$5,000 \u2013 $10,000"
+    },
+    "Dominican Republic": {
+        "name": "Dominican Republic",
+        "gdp": 5512,
+        "tier": "b5k10k",
+        "tier_label": "$5,000 \u2013 $10,000"
+    },
+    "Ecuador": {
+        "name": "Ecuador",
+        "gdp": 4526,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Egypt": {
+        "name": "Egypt",
+        "gdp": 2801,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "El Salvador": {
+        "name": "El Salvador",
+        "gdp": 3702,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Equatorial Guinea": {
+        "name": "Equatorial Guinea",
+        "gdp": 22409,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Eritrea": {
+        "name": "Eritrea",
+        "gdp": 482,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Estonia": {
+        "name": "Estonia",
+        "gdp": 16542,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Ethiopia": {
+        "name": "Ethiopia",
+        "gdp": 357,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Fiji": {
+        "name": "Fiji",
+        "gdp": 4391,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Finland": {
+        "name": "Finland",
+        "gdp": 48887,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "France": {
+        "name": "France",
+        "gdp": 42642,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "French Polynesia": {
+        "name": "French Polynesia",
+        "gdp": 26290,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Gabon": {
+        "name": "Gabon",
+        "gdp": 15738,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Gambia": {
+        "name": "Gambia",
+        "gdp": 689,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Georgia": {
+        "name": "Georgia",
+        "gdp": 3319,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Germany": {
+        "name": "Germany",
+        "gdp": 43865,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Ghana": {
+        "name": "Ghana",
+        "gdp": 1570,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Greece": {
+        "name": "Greece",
+        "gdp": 26251,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Greenland": {
+        "name": "Greenland",
+        "gdp": 42575,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Grenada": {
+        "name": "Grenada",
+        "gdp": 7868,
+        "tier": "b5k10k",
+        "tier_label": "$5,000 \u2013 $10,000"
+    },
+    "Guatemala": {
+        "name": "Guatemala",
+        "gdp": 3178,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Guinea": {
+        "name": "Guinea",
+        "gdp": 544,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Guinea-Bissau": {
+        "name": "Guinea-Bissau",
+        "gdp": 591,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Guyana": {
+        "name": "Guyana",
+        "gdp": 3408,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Haiti": {
+        "name": "Haiti",
+        "gdp": 665,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Honduras": {
+        "name": "Honduras",
+        "gdp": 2250,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Hungary": {
+        "name": "Hungary",
+        "gdp": 13919,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Iceland": {
+        "name": "Iceland",
+        "gdp": 43240,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "India": {
+        "name": "India",
+        "gdp": 1528,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Indonesia": {
+        "name": "Indonesia",
+        "gdp": 3495,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Iran, Islamic Republic of": {
+        "name": "Iran, Islamic Republic of",
+        "gdp": 6977,
+        "tier": "b5k10k",
+        "tier_label": "$5,000 \u2013 $10,000"
+    },
+    "Iraq": {
+        "name": "Iraq",
+        "gdp": 3758,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Ireland": {
+        "name": "Ireland",
+        "gdp": 48836,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Israel": {
+        "name": "Israel",
+        "gdp": 32123,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Italy": {
+        "name": "Italy",
+        "gdp": 36124,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Jamaica": {
+        "name": "Jamaica",
+        "gdp": 5360,
+        "tier": "b5k10k",
+        "tier_label": "$5,000 \u2013 $10,000"
+    },
+    "Japan": {
+        "name": "Japan",
+        "gdp": 46407,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Jersey": {
+        "name": "Jersey",
+        "gdp": 57000,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Jordan": {
+        "name": "Jordan",
+        "gdp": 4556,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Kazakhstan": {
+        "name": "Kazakhstan",
+        "gdp": 11503,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Kenya": {
+        "name": "Kenya",
+        "gdp": 819,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Kiribati": {
+        "name": "Kiribati",
+        "gdp": 1803,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Kosovo": {
+        "name": "Kosovo",
+        "gdp": 2618,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Kuwait": {
+        "name": "Kuwait",
+        "gdp": 57102,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Kyrgyzstan": {
+        "name": "Kyrgyzstan",
+        "gdp": 1098,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Lao People's Democratic Republic": {
+        "name": "Lao People's Democratic Republic",
+        "gdp": 1303,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Latvia": {
+        "name": "Latvia",
+        "gdp": 12697,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Lebanon": {
+        "name": "Lebanon",
+        "gdp": 9165,
+        "tier": "b5k10k",
+        "tier_label": "$5,000 \u2013 $10,000"
+    },
+    "Lesotho": {
+        "name": "Lesotho",
+        "gdp": 1114,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Liberia": {
+        "name": "Liberia",
+        "gdp": 278,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Libya": {
+        "name": "Libya",
+        "gdp": 4885,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Liechtenstein": {
+        "name": "Liechtenstein",
+        "gdp": 170373,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Lithuania": {
+        "name": "Lithuania",
+        "gdp": 12962,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Luxembourg": {
+        "name": "Luxembourg",
+        "gdp": 115377,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Madagascar": {
+        "name": "Madagascar",
+        "gdp": 462,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Malawi": {
+        "name": "Malawi",
+        "gdp": 388,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Malaysia": {
+        "name": "Malaysia",
+        "gdp": 9977,
+        "tier": "b5k10k",
+        "tier_label": "$5,000 \u2013 $10,000"
+    },
+    "Maldives": {
+        "name": "Maldives",
+        "gdp": 6405,
+        "tier": "b5k10k",
+        "tier_label": "$5,000 \u2013 $10,000"
+    },
+    "Mali": {
+        "name": "Mali",
+        "gdp": 671,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Malta": {
+        "name": "Malta",
+        "gdp": 21269,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Marshall Islands": {
+        "name": "Marshall Islands",
+        "gdp": 3448,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Mauritania": {
+        "name": "Mauritania",
+        "gdp": 1254,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Mauritius": {
+        "name": "Mauritius",
+        "gdp": 8659,
+        "tier": "b5k10k",
+        "tier_label": "$5,000 \u2013 $10,000"
+    },
+    "Melanesia": {
+        "name": "Melanesia",
+        "gdp": 3120,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Mexico": {
+        "name": "Mexico",
+        "gdp": 10063,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Micronesia (Federated States of)": {
+        "name": "Micronesia (Federated States of)",
+        "gdp": 2855,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Monaco": {
+        "name": "Monaco",
+        "gdp": 167021,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Mongolia": {
+        "name": "Mongolia",
+        "gdp": 3060,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Montenegro": {
+        "name": "Montenegro",
+        "gdp": 7196,
+        "tier": "b5k10k",
+        "tier_label": "$5,000 \u2013 $10,000"
+    },
+    "Montserrat": {
+        "name": "Montserrat",
+        "gdp": 10396,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Morocco": {
+        "name": "Morocco",
+        "gdp": 3107,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Mozambique": {
+        "name": "Mozambique",
+        "gdp": 536,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Myanmar": {
+        "name": "Myanmar",
+        "gdp": 1144,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Namibia": {
+        "name": "Namibia",
+        "gdp": 5439,
+        "tier": "b5k10k",
+        "tier_label": "$5,000 \u2013 $10,000"
+    },
+    "Nauru": {
+        "name": "Nauru",
+        "gdp": 6954,
+        "tier": "b5k10k",
+        "tier_label": "$5,000 \u2013 $10,000"
+    },
+    "Nepal": {
+        "name": "Nepal",
+        "gdp": 607,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Netherlands": {
+        "name": "Netherlands",
+        "gdp": 50215,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Netherlands Antilles": {
+        "name": "Netherlands Antilles",
+        "gdp": 20401,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "New Caledonia": {
+        "name": "New Caledonia",
+        "gdp": 38690,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "New Zealand": {
+        "name": "New Zealand",
+        "gdp": 36874,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Nicaragua": {
+        "name": "Nicaragua",
+        "gdp": 1243,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Niger": {
+        "name": "Niger",
+        "gdp": 397,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Nigeria": {
+        "name": "Nigeria",
+        "gdp": 1509,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Norway": {
+        "name": "Norway",
+        "gdp": 98565,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Oman": {
+        "name": "Oman",
+        "gdp": 25536,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Pakistan": {
+        "name": "Pakistan",
+        "gdp": 1182,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Palau": {
+        "name": "Palau",
+        "gdp": 11096,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Panama": {
+        "name": "Panama",
+        "gdp": 8590,
+        "tier": "b5k10k",
+        "tier_label": "$5,000 \u2013 $10,000"
+    },
+    "Papua New Guinea": {
+        "name": "Papua New Guinea",
+        "gdp": 1794,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Paraguay": {
+        "name": "Paraguay",
+        "gdp": 3485,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Peru": {
+        "name": "Peru",
+        "gdp": 6138,
+        "tier": "b5k10k",
+        "tier_label": "$5,000 \u2013 $10,000"
+    },
+    "Philippines": {
+        "name": "Philippines",
+        "gdp": 2370,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Poland": {
+        "name": "Poland",
+        "gdp": 13424,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Polynesia": {
+        "name": "Polynesia",
+        "gdp": 14567,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Portugal": {
+        "name": "Portugal",
+        "gdp": 22226,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Puerto Rico": {
+        "name": "Puerto Rico",
+        "gdp": 27098,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Qatar": {
+        "name": "Qatar",
+        "gdp": 92682,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Republic of Korea": {
+        "name": "Republic of Korea",
+        "gdp": 23067,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Republic of Moldova": {
+        "name": "Republic of Moldova",
+        "gdp": 1975,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Romania": {
+        "name": "Romania",
+        "gdp": 8853,
+        "tier": "b5k10k",
+        "tier_label": "$5,000 \u2013 $10,000"
+    },
+    "Russian Federation": {
+        "name": "Russian Federation",
+        "gdp": 13006,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Rwanda": {
+        "name": "Rwanda",
+        "gdp": 583,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Saint Kitts and Nevis": {
+        "name": "Saint Kitts and Nevis",
+        "gdp": 13424,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Saint Lucia": {
+        "name": "Saint Lucia",
+        "gdp": 7124,
+        "tier": "b5k10k",
+        "tier_label": "$5,000 \u2013 $10,000"
+    },
+    "Saint Vincent and the Grenadines": {
+        "name": "Saint Vincent and the Grenadines",
+        "gdp": 6291,
+        "tier": "b5k10k",
+        "tier_label": "$5,000 \u2013 $10,000"
+    },
+    "Samoa": {
+        "name": "Samoa",
+        "gdp": 3629,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "San Marino": {
+        "name": "San Marino",
+        "gdp": 64480,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Sao Tome and Principe": {
+        "name": "Sao Tome and Principe",
+        "gdp": 1519,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Saudi Arabia": {
+        "name": "Saudi Arabia",
+        "gdp": 21262,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Senegal": {
+        "name": "Senegal",
+        "gdp": 1132,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Serbia": {
+        "name": "Serbia",
+        "gdp": 5579,
+        "tier": "b5k10k",
+        "tier_label": "$5,000 \u2013 $10,000"
+    },
+    "Seychelles": {
+        "name": "Seychelles",
+        "gdp": 11675,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Sierra Leone": {
+        "name": "Sierra Leone",
+        "gdp": 483,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Singapore": {
+        "name": "Singapore",
+        "gdp": 50087,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Slovakia": {
+        "name": "Slovakia",
+        "gdp": 17545,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Slovenia": {
+        "name": "Slovenia",
+        "gdp": 24709,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Solomon Islands": {
+        "name": "Solomon Islands",
+        "gdp": 1518,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Somalia": {
+        "name": "Somalia",
+        "gdp": 112,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "South Africa": {
+        "name": "South Africa",
+        "gdp": 8090,
+        "tier": "b5k10k",
+        "tier_label": "$5,000 \u2013 $10,000"
+    },
+    "South Sudan": {
+        "name": "South Sudan",
+        "gdp": 1420,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Spain": {
+        "name": "Spain",
+        "gdp": 31820,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Sri Lanka": {
+        "name": "Sri Lanka",
+        "gdp": 2812,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "State of Palestine": {
+        "name": "State of Palestine",
+        "gdp": 2112,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Sudan": {
+        "name": "Sudan",
+        "gdp": 1583,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Suriname": {
+        "name": "Suriname",
+        "gdp": 8708,
+        "tier": "b5k10k",
+        "tier_label": "$5,000 \u2013 $10,000"
+    },
+    "Swaziland": {
+        "name": "Swaziland",
+        "gdp": 3399,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Sweden": {
+        "name": "Sweden",
+        "gdp": 57134,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Switzerland": {
+        "name": "Switzerland",
+        "gdp": 85794,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Syrian Arab Republic": {
+        "name": "Syrian Arab Republic",
+        "gdp": 3095,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "TFYR of Macedonia": {
+        "name": "TFYR of Macedonia",
+        "gdp": 4925,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Tajikistan": {
+        "name": "Tajikistan",
+        "gdp": 935,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Thailand": {
+        "name": "Thailand",
+        "gdp": 5318,
+        "tier": "b5k10k",
+        "tier_label": "$5,000 \u2013 $10,000"
+    },
+    "Timor-Leste": {
+        "name": "Timor-Leste",
+        "gdp": 4829,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Togo": {
+        "name": "Togo",
+        "gdp": 600,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Tonga": {
+        "name": "Tonga",
+        "gdp": 4335,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Trinidad and Tobago": {
+        "name": "Trinidad and Tobago",
+        "gdp": 16272,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Tunisia": {
+        "name": "Tunisia",
+        "gdp": 4373,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Turkey": {
+        "name": "Turkey",
+        "gdp": 10524,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Turkmenistan": {
+        "name": "Turkmenistan",
+        "gdp": 5042,
+        "tier": "b5k10k",
+        "tier_label": "$5,000 \u2013 $10,000"
+    },
+    "Turks and Caicos Islands": {
+        "name": "Turks and Caicos Islands",
+        "gdp": 24363,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Tuvalu": {
+        "name": "Tuvalu",
+        "gdp": 3713,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Uganda": {
+        "name": "Uganda",
+        "gdp": 558,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Ukraine": {
+        "name": "Ukraine",
+        "gdp": 3657,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "United Arab Emirates": {
+        "name": "United Arab Emirates",
+        "gdp": 42921,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "United Kingdom": {
+        "name": "United Kingdom",
+        "gdp": 38918,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "United Republic of Tanzania: Mainland": {
+        "name": "United Republic of Tanzania: Mainland",
+        "gdp": 526,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "United Republic of Tanzania: Zanzibar": {
+        "name": "United Republic of Tanzania: Zanzibar",
+        "gdp": 589,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "United States": {
+        "name": "United States",
+        "gdp": 47882,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Uruguay": {
+        "name": "Uruguay",
+        "gdp": 13819,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Uzbekistan": {
+        "name": "Uzbekistan",
+        "gdp": 1641,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Vanuatu": {
+        "name": "Vanuatu",
+        "gdp": 3168,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Venezuela (Bolivarian Republic of)": {
+        "name": "Venezuela (Bolivarian Republic of)",
+        "gdp": 10731,
+        "tier": "gt10k",
+        "tier_label": "Greater than $10,000"
+    },
+    "Viet Nam": {
+        "name": "Viet Nam",
+        "gdp": 1392,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Yemen": {
+        "name": "Yemen",
+        "gdp": 1270,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Zambia": {
+        "name": "Zambia",
+        "gdp": 1426,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    },
+    "Zimbabwe": {
+        "name": "Zimbabwe",
+        "gdp": 695,
+        "tier": "lt5k",
+        "tier_label": "Less than $5,000"
+    }
+}

@@ -1,114 +1,165 @@
+/* =====================================================
+   IASSW AIETS – main.js
+   Place in: public/js/main.js
+   ===================================================== */
 (function () {
   'use strict';
 
-  /* Sticky header shadow */
-  var header = document.getElementById('header');
-  function onScroll() { header.classList.toggle('scrolled', window.scrollY > 10); }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  var MOBILE_BP = 1180;
+  var isMobile = function () { return window.innerWidth <= MOBILE_BP; };
 
-  /* Mobile menu */
-  var burger = document.getElementById('burger');
-  var nav = document.getElementById('nav');
-  function setMenu(open) {
-    nav.classList.toggle('open', open);
-    burger.setAttribute('aria-expanded', open);
-    burger.textContent = open ? '✕' : '☰';
-  }
-  /* Desktop drawer: built from the main nav */
-  var drawer = document.getElementById('drawer');
-  var overlay = document.getElementById('drawerOverlay');
-  var drawerBody = document.getElementById('drawerBody');
-  document.querySelectorAll('.nav__list > .nav__item').forEach(function (li) {
-    var d = document.createElement('details');
-    var s = document.createElement('summary');
-    s.textContent = li.querySelector(':scope > a').textContent;
-    var ul = document.createElement('ul');
-    li.querySelectorAll('.sub a').forEach(function (a) {
-      var l = document.createElement('li'), n = document.createElement('a');
-      n.href = a.getAttribute('href'); n.textContent = a.textContent; l.appendChild(n); ul.appendChild(l);
+  var nav      = document.getElementById('nav');
+  var burger   = document.getElementById('burger');
+  var items    = document.querySelectorAll('.nav__item.has-sub');
+  var drawer   = document.getElementById('drawer');
+  var overlay  = document.getElementById('drawerOverlay');
+  var dBody    = document.getElementById('drawerBody');
+  var dClose   = document.getElementById('drawerClose');
+
+  /* ---------- 1. Desktop: hover handled by CSS, JS only adds a tiny close-delay
+                    so the submenu doesn't flicker when mouse crosses the gap ---------- */
+  var timers = new WeakMap();
+  items.forEach(function (li) {
+    li.addEventListener('mouseenter', function () {
+      if (isMobile()) return;
+      clearTimeout(timers.get(li));
+      items.forEach(function (o) { if (o !== li) o.classList.remove('open'); });
+      li.classList.add('open');
     });
-    d.appendChild(s); d.appendChild(ul); drawerBody.appendChild(d);
-  });
-  function setDrawer(open) {
-    drawer.classList.toggle('open', open);
-    overlay.classList.toggle('open', open);
-    drawer.setAttribute('aria-hidden', !open);
-    burger.setAttribute('aria-expanded', open);
-    document.body.style.overflow = open ? 'hidden' : '';
-  }
-  document.getElementById('drawerClose').addEventListener('click', function () { setDrawer(false); });
-  overlay.addEventListener('click', function () { setDrawer(false); });
+    li.addEventListener('mouseleave', function () {
+      if (isMobile()) return;
+      timers.set(li, setTimeout(function () { li.classList.remove('open'); }, 120));
+    });
 
-  burger.addEventListener('click', function () {
-    if (window.innerWidth > 1100) setDrawer(!drawer.classList.contains('open'));
-    else setMenu(!nav.classList.contains('open'));
-  });
-
-  /* Mobile sub-menu accordions */
-  document.querySelectorAll('.has-sub > a').forEach(function (link) {
-    link.addEventListener('click', function (e) {
-      if (window.matchMedia('(max-width:1100px)').matches) {
+    /* ---------- 2. Mobile: tap parent link to open/close its submenu ---------- */
+    li.querySelector(':scope > a').addEventListener('click', function (e) {
+      if (!isMobile()) return;
+      var href = this.getAttribute('href');
+      if (!li.classList.contains('open')) {          // 1st tap -> open
         e.preventDefault();
-        link.parentElement.classList.toggle('open');
+        items.forEach(function (o) { o.classList.remove('open'); });
+        li.classList.add('open');
+      } else if (!href || href === '#') {            // dummy link -> toggle close
+        e.preventDefault();
+        li.classList.remove('open');
+      }                                              // real link, 2nd tap -> go to page
+    });
+
+    /* keyboard: Esc closes submenu */
+    li.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { li.classList.remove('open'); li.querySelector('a').focus(); }
+    });
+  });
+
+  /* ---------- 3. Burger ---------- */
+  function openDrawer() {
+    drawer.classList.add('open'); overlay.classList.add('open');
+    drawer.setAttribute('aria-hidden', 'false');
+    burger.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('lock');
+  }
+  function closeDrawer() {
+    drawer.classList.remove('open'); overlay.classList.remove('open');
+    drawer.setAttribute('aria-hidden', 'true');
+    burger.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('lock');
+  }
+
+  if (burger) {
+    burger.addEventListener('click', function () {
+      if (isMobile()) {                       // mobile -> slide-down nav
+        var open = nav.classList.toggle('open');
+        burger.setAttribute('aria-expanded', open);
+        burger.textContent = open ? '✕' : '☰';
+      } else if (drawer) {                    // desktop -> side drawer
+        drawer.classList.contains('open') ? closeDrawer() : openDrawer();
       }
     });
-  });
+  }
+  if (dClose)  dClose.addEventListener('click', closeDrawer);
+  if (overlay) overlay.addEventListener('click', closeDrawer);
 
-  /* Close menu on outside click / Escape / resize to desktop */
+  /* ---------- 4. Build drawer accordion from the main menu (single source of truth) ---------- */
+  if (dBody) {
+    items.forEach(function (li) {
+      var title = li.querySelector(':scope > a').textContent.trim();
+      var wrap = document.createElement('div');
+      wrap.className = 'dr-item';
+
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = title;
+
+      var sub = document.createElement('div');
+      sub.className = 'dr-sub';
+      li.querySelectorAll('.sub a').forEach(function (a) {
+        var c = document.createElement('a');
+        c.href = a.getAttribute('href');
+        c.innerHTML = a.innerHTML;
+        sub.appendChild(c);
+      });
+
+      btn.addEventListener('click', function () {
+        var isOpen = wrap.classList.contains('open');
+        dBody.querySelectorAll('.dr-item.open').forEach(function (o) {
+          o.classList.remove('open'); o.querySelector('.dr-sub').style.maxHeight = 0;
+        });
+        if (!isOpen) { wrap.classList.add('open'); sub.style.maxHeight = sub.scrollHeight + 'px'; }
+      });
+
+      wrap.appendChild(btn); wrap.appendChild(sub); dBody.appendChild(wrap);
+    });
+  }
+
+  /* ---------- 5. Close everything on outside click / Esc / resize ---------- */
   document.addEventListener('click', function (e) {
-    if (!nav.contains(e.target) && !burger.contains(e.target)) setMenu(false);
+    if (!e.target.closest('.nav__item')) items.forEach(function (o) { o.classList.remove('open'); });
   });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setMenu(false); setDrawer(false); } });
-  window.addEventListener('resize', function () { if (window.innerWidth > 1100) setMenu(false); else setDrawer(false); });
-
-  /* Scroll reveal (staggered per row of 3) */
-  var items = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        var idx = Array.prototype.indexOf.call(en.target.parentElement.children, en.target);
-        en.target.style.transitionDelay = (idx % 3) * 90 + 'ms';
-        en.target.classList.add('in');
-        io.unobserve(en.target);
-      });
-    }, { threshold: 0.12 });
-    items.forEach(function (el) { io.observe(el); });
-  } else {
-    items.forEach(function (el) { el.classList.add('in'); });
-  }
-
-  /* Newsletter validation */
-  var form = document.getElementById('newsletterForm');
-  var email = document.getElementById('email');
-  var msg = document.getElementById('formMsg');
-  if (form) form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
-    msg.className = 'form-msg' + (ok ? '' : ' error');
-    msg.textContent = ok ? 'Thank you for subscribing!' : 'Please enter a valid email address.';
-    if (ok) {
-      // TODO: send email.value to your backend, e.g. fetch('/subscribe', { method:'POST', body: ... })
-      form.reset();
-    }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDrawer(); });
+  window.addEventListener('resize', function () {
+    if (!isMobile()) {                        // back to desktop: reset mobile state
+      nav.classList.remove('open');
+      if (burger) burger.textContent = '☰';
+    } else { closeDrawer(); }
+    items.forEach(function (o) { o.classList.remove('open'); });
   });
 
-  /* Count-up numbers (about page stats) */
-  var counters = document.querySelectorAll('[data-count]');
-  if (counters.length && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion:reduce)').matches) {
-    var co = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        var el = en.target, end = +el.dataset.count, start = performance.now(), dur = 1400;
-        (function tick(now) {
-          var p = Math.min((now - start) / dur, 1);
-          el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
-          if (p < 1) requestAnimationFrame(tick);
-        })(start);
-        co.unobserve(el);
+  /* ---------- 6. Header shadow on scroll (small touch) ---------- */
+  var header = document.getElementById('header');
+  window.addEventListener('scroll', function () {
+    header.style.boxShadow = window.scrollY > 10 ? '0 4px 14px rgba(0,0,0,.14)' : '';
+  }, { passive: true });
+})();
+
+/* ===== page widgets (filters, FAQ accordion) ===== */
+(function () {
+  document.querySelectorAll('[data-filter]').forEach(function (g) {
+    var box = document.querySelector(g.dataset.filter);
+    g.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b || !box) return;
+      g.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      box.querySelectorAll('[data-t]').forEach(function (c) {
+        c.style.display = (b.dataset.f === 'all' || c.dataset.t === b.dataset.f) ? '' : 'none';
       });
-    }, { threshold: 0.6 });
-    counters.forEach(function (el) { el.textContent = '0'; co.observe(el); });
-  }
+    });
+  });
+  document.querySelectorAll('.fq button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var li = b.parentElement, was = li.classList.contains('open');
+      li.parentElement.querySelectorAll('.fq.open').forEach(function (o) { o.classList.remove('open'); });
+      if (!was) li.classList.add('open');
+    });
+  });
+
+  /* ---------- News cards multi-image switcher ---------- */
+  document.querySelectorAll('.feat .img[data-images]').forEach(function (el) {
+    var raw = el.getAttribute('data-images') || '';
+    var list = raw.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+    if (list.length <= 1) return;
+    var idx = 0;
+    setInterval(function () {
+      idx = (idx + 1) % list.length;
+      el.style.backgroundImage = "url('" + list[idx] + "')";
+    }, 4500);
+  });
 })();

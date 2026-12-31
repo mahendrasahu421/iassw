@@ -3,21 +3,35 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // Admin & Superadmin login for /admin/login
+        User::updateOrCreate(
+            ['email' => 'superadmin@iassw.org'],
+            [
+                'name' => 'Super Administrator',
+                'password' => Hash::make('SuperAdmin@2026!'),
+                'role' => 'superadmin',
+            ]
+        );
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        User::updateOrCreate(
+            ['email' => 'admin@iassw.org'],
+            [
+                'name' => 'Administrator',
+                'password' => Hash::make('Admin@2026!'),
+                'role' => 'admin',
+            ]
+        );
+
+        $this->call(CmsSeeder::class);             // content of the Figma pages
+        $this->call(WordPressDumpSeeder::class);   // old WordPress tables (needs database/seeders/sql/iassw_dump.sql)
+        $this->call(WordPressContentSeeder::class); // WP posts -> News / Resources / Events
+        $this->call(NewsEventsContentSeeder::class);
     }
 }

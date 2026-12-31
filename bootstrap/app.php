@@ -11,7 +11,28 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        //
+        // Trust Cloudflare / reverse proxy headers (CF-Connecting-IP, X-Forwarded-For, X-Forwarded-Proto)
+        $middleware->trustProxies(at: '*');
+        $middleware->prepend(\App\Http\Middleware\BlockSuspiciousIps::class);
+        $middleware->redirectGuestsTo('/admin/login');
+        $middleware->redirectUsersTo(function (\Illuminate\Http\Request $request) {
+            $user = $request->user();
+            if ($user && in_array($user->role, ['member', 'user'])) {
+                return '/members';
+            }
+            return '/admin';
+        });
+        $middleware->append(\App\Http\Middleware\SecurityHeadersMiddleware::class);
+        $middleware->web(append: [
+            \App\Http\Middleware\CheckMaintenanceMode::class,
+        ]);
+        $middleware->alias([
+            'permission' => \App\Http\Middleware\CheckPermission::class,
+        ]);
+        $middleware->validateCsrfTokens(except: [
+            'api/membership/*',
+            'membership/webhook/*',
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //

@@ -15,7 +15,8 @@ return new class extends Migration
             $table->integer('iassw_student_id');
             $table->string('name', 100);
             $table->string('IASSW_CODE', 15);
-            $table->date('Paid_through');
+            // Legacy records use 0000-00-00 when no paid-through date is known.
+            $table->date('Paid_through')->nullable();
             $table->string('Country', 20);
             $table->string('Contact', 50);
             $table->string('login_email', 100);
